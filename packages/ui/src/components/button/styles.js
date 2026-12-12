@@ -22,6 +22,8 @@ export const styles = css`
     button {
         display: flex;
         width: 100%;
+        height: 100%;
+        min-width: 0;
         align-items: center;
         justify-content: center;
         gap: var(--_gap);

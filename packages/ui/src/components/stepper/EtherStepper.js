@@ -16,6 +16,7 @@ export class EtherStepper extends LitElement {
 
     constructor() {
         super();
+        this.default = '0';
     }
 
     _decrementValue() {
@@ -29,7 +30,7 @@ export class EtherStepper extends LitElement {
     render() {
         return html`
             <eu-button type="subtle" aria-label="Decrement" @click=${this._decrementValue}><eu-icon>chevron-left</eu-icon></eu-button>
-            <eu-input aria-live="polite" aria-atomic="true" ></eu-input>
+            <eu-input aria-live="polite" aria-atomic="true" subtle value=${this.default}></eu-input>
             <eu-button type="subtle" aria-label="Increment" @click=${this._incrementValue}><eu-icon>chevron-right</eu-icon></eu-button>
         `;
     }
