@@ -2,11 +2,12 @@ import { css } from 'lit';
 
 export const styles = css`
     :host {
-        display: inline-flex;
+        display: flex;
         position: relative;
         background: var(--_bg);
         border: var(--_border);
         border-radius: var(--_radius);
+        width: fit-content;
 
         --_bg: var(--eu-segctrl-bg, transparent);
         --_bg-hover: color-mix(in oklch, var(--_bg) 85%, var(--_color));
