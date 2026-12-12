@@ -18,11 +18,19 @@ export class EtherStepper extends LitElement {
         super();
     }
 
+    _decrementValue() {
+
+    }
+
+    _incrementValue() {
+        
+    }
+
     render() {
         return html`
-            <eu-button type="subtle" aria-label="Decrement"><eu-icon>chevron-left</eu-icon></eu-button>
+            <eu-button type="subtle" aria-label="Decrement" @click=${this._decrementValue}><eu-icon>chevron-left</eu-icon></eu-button>
             <eu-input aria-live="polite" aria-atomic="true" ></eu-input>
-            <eu-button type="subtle" aria-label="Increment"><eu-icon>chevron-right</eu-icon></eu-button>
+            <eu-button type="subtle" aria-label="Increment" @click=${this._incrementValue}><eu-icon>chevron-right</eu-icon></eu-button>
         `;
     }
 }
