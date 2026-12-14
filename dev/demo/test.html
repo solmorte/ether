@@ -38,9 +38,6 @@
             }
             .spec-card {
                 --eu-card-padding: var(--eu-space-4);
-                display: flex;
-                flex-direction: column;
-                gap: var(--eu-space-3);
             }
             .spec-header {
                 display: flex;
@@ -95,6 +92,20 @@
                         type: ['default', 'success', 'warning', 'danger', 'note', 'tip']
                     },
                     content: (attrs) => `Callout content with type "${attrs.type}"`
+                },
+                {
+                    tag: 'eu-card',
+                    axes: {
+                        label: ['', 'header content']
+                    },
+                    content: (attrs) => `Example card ${attrs.label ? 'with header' : ''}`
+                },
+                {
+                    tag: 'eu-divider',
+                    axes: {
+                        orientation: ['horizontal', 'vertical'],
+                        dashed: [false, true]
+                    }
                 }
             ];
         </script>
@@ -134,7 +145,11 @@
                     const el = document.createElement(spec.tag);
                     const allAttrs = { ...spec.baseAttrs, ...combo };
                     for (const [k, v] of Object.entries(allAttrs)) {
-                        el.setAttribute(k, v);
+                        if (typeof v === 'boolean') {
+                            el.toggleAttribute(k, v);
+                        } else if (v !== null && v !== undefined) {
+                            el.setAttribute(k, v);
+                        }
                     }
                     if (spec.content) {
                         el.innerHTML = spec.content(allAttrs);
