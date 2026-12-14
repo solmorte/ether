@@ -87,7 +87,7 @@
                     },
                     columns: 4,
                     modifiers: ['danger', 'loading', 'disabled'],
-                    content: (attrs) => `${attrs.type} (${attrs.align})`
+                    content: (attrs) => `<span>${attrs.type} (${attrs.align})</span> <eu-icon>${ALL_ICONS[Math.floor(Math.random()*ALL_ICONS.length)]}</eu-icon>`
                 },
                 {
                     tag: 'eu-callout',
@@ -121,9 +121,16 @@
                 },
                 {
                     tag: 'eu-icon',
+                    fullWidth: true,
                     axes: {
                         name: ALL_ICONS
                     },
+                    baseAttrs: {
+                        style: `font-size: var(--eu-text-lg);`
+                    },
+                    dynamicAttrs: (attrs) => ({
+                        title: attrs.name
+                    }),
                     content: (attrs) => attrs.name
                 },
                 {
@@ -133,7 +140,35 @@
                     },
                     dynamicAttrs: (attrs) => ({
                         placeholder: `${attrs.type} input...`
-                    })
+                    }),
+                    modifiers: ['subtle', 'disabled']
+                },
+                {
+                    tag: 'eu-loader'
+                },
+                {
+                    tag: 'eu-segmented-control',
+                    baseAttrs: {
+                        label: 'Example Segmented Control'
+                    },
+                    content: (attrs) => `
+                        <button>Option 1</button>
+                        <button>Option 2</button>
+                        <button>Option 3</button>
+                        <button>Option 4</button>
+                    `,
+                    modifiers: ['disabled']
+                },
+                {
+                    tag: 'eu-stepper',
+                    axes: {
+                        set: ['', '0:10', 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec']
+                    },
+                    modifiers: ['wrap', 'disabled']
+                },
+                {
+                    tag: 'eu-toggle',
+                    modifiers: ['checked', 'disabled']
                 }
             ];
 
