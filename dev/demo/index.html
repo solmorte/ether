@@ -15,101 +15,224 @@
         </script>
         <script type="module" src="/packages/ui/src/index.js"></script>
         <style>
-            body { margin: 0; padding: var(--eu-space-4) var(--eu-space-8); height: 100vh; width: 100vw; font-family: sans-serif; display: flex; flex-direction: column; gap: var(--eu-space-4); align-items: center;}
-            eu-divider[dashed] {--eu-dv-length: 90%;}
-            .container {display: flex; gap: var(--eu-space-4); width: 60%;}
-            .container > div {display: flex; flex-direction: column; gap: var(--eu-space-2);}
-            div eu-button {width: 100%;}
-            div div {width: 100%}
+            body {
+                font-family: sans-serif;
+            }
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: var(--eu-space-3) var(--eu-space-6);
+                border-bottom: 1px solid var(--eu-separation);
+            }
+            #demo {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: var(--eu-space-6);
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+                gap: var(--eu-space-6);
+            }
+            .spec-card {
+                --eu-card-padding: var(--eu-space-4);
+            }
+            .spec-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                padding: var(--eu-space-3) var(--eu-space-4);
+            }
+            .spec-header code {
+                font-size: var(--eu-text-sm);
+                opacity: 0.7;
+            }
+            .matrix {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--eu-space-2);
+                align-items: center;
+            }
+            eu-button {
+                width: 100%;
+            }
         </style>
     </head>
     <body>
-        <div class="container">
-            <div>
-                <eu-button type="primary" align="start" loading>Primary<br></eu-button>
-                <eu-button type="secondary">Secondary</eu-button>
-                <eu-button type="ghost" align="end">Ghost</eu-button>
-                <eu-button type="subtle" align="between">Subtle <eu-icon>ui-tree</eu-icon></eu-button>
-                <eu-button type="flush">Flush</eu-button>
-            </div>
-            <eu-divider orientation="vertical">vertical divider</eu-divider>
-            <div>
-                <eu-button type="primary" align="start" danger>Dangerous Primary</eu-button>
-                <eu-button type="secondary" danger>Dangerous Secondary</eu-button>
-                <eu-button type="ghost" align="end" danger loading>Dangerous Ghost</eu-button>
-                <eu-button type="subtle" align="between" danger>Dangerous Subtle <eu-icon>ui-tree</eu-icon></eu-button>
-                <eu-button type="flush" danger>Dangerous Flush</eu-button>
-            </div>
-        </div>
+        <header>
+            <b>Ether Demo</b>
+            <eu-segmented-control id="themectrl" default="system">
+                <button value="light"><eu-icon>sun</eu-icon></button>
+                <button value="system"><eu-icon>gear</eu-icon></button>
+                <button value="dark"><eu-icon>moon</eu-icon></button>
+            </eu-segmented-control>
+        </header>
         
-        <eu-divider></eu-divider>
-        <eu-divider dashed>dashed divider with text and custom width</eu-divider>
-
-        <div class="container">
-            <div>
-                <div style="font-size: var(--eu-text-lg);">
-                    <eu-icon>check</eu-icon>
-                    <eu-icon>menu-hamburger</eu-icon>
-                    <eu-icon>layout</eu-icon>
-                    <eu-icon>moon-stars</eu-icon>
-                    <eu-icon>link</eu-icon>
-                    <eu-icon>download</eu-icon>
-                </div>
-                <eu-segmented-control default="system">
-                    <button value="light"><eu-icon>sun</eu-icon> Light</button>
-                    <button value="system"><eu-icon>gear</eu-icon></button>
-                    <button value="dark"><eu-icon>moon</eu-icon></button>
-                </eu-segmented-control>
-                <eu-button type="ghost" onclick="ctrl.value = '0'">Set segmented control value to "0"</eu-button>
-                <eu-button type="ghost" onclick="ctrl.value = 'dark'">Set segmented control value to "dark"</eu-button>
-            </div>
-            <div>
-                <eu-input value="test" subtle>
-                    <eu-button type="subtle"><eu-icon>sun</eu-icon></eu-button>
-                </eu-input>
-                <eu-input type="password" value="test"></eu-input>
-                <eu-input type="email" value="test@test.test"></eu-input>
-                <eu-input type="number" step="2"></eu-input>
-                <eu-input type="tel"></eu-input>
-                <eu-input type="search"></eu-input>
-            </div>
-            <div>
-                Default Stepper: <eu-stepper></eu-stepper>
-                Finite set: <eu-stepper set="0:10"></eu-stepper>
-                Finite set with wrapping: <eu-stepper set="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" value="Jan" wrap></eu-stepper>
-            </div>
-        </div>
-
-
-        <eu-loader style="font-size: var(--eu-size-tiny); margin-top: var(--eu-space-4)"></eu-loader>
-        <eu-toggle></eu-toggle>
-
-        <eu-callout type="success">
-            Successfully did a thing.
-        </eu-callout>
-
-        <eu-content-switcher label="Integration Options">
-            <div slot="pages" data-label="Javascript">
-                <eu-code>Javascript implementation</eu-code>
-            </div>
-            <div slot="pages" data-label="Typescript">
-                <eu-code>Typescript implementation</eu-code>
-            </div>
-        </eu-content-switcher>
-
-        <eu-card label="example card">
-            Card content
-
-            <eu-card>
-                Nested card without a header.
-            </eu-card>
-        </eu-card>
-        
+        <main id="demo"></main>
 
         
-        <script>
-            const ctrl = document.querySelector('eu-segmented-control');
-            ctrl.addEventListener('eu-change', (e) => {
+        <script type="module">
+            const iconManifest = await fetch('/cdn/icons/ether-icons.json').then(r => r.json());
+            const ALL_ICONS = Object.keys(iconManifest);
+
+            const SPECS = [
+                {
+                    tag: 'eu-button',
+                    fullWidth: true,
+                    axes: {
+                        type: ['primary', 'secondary', 'ghost', 'subtle', 'flush'],
+                        align: ['start', 'center', 'end', 'between']
+                    },
+                    columns: 4,
+                    modifiers: ['danger', 'loading', 'disabled'],
+                    content: (attrs) => `<span>${attrs.type} (${attrs.align})</span> <eu-icon>${ALL_ICONS[Math.floor(Math.random()*ALL_ICONS.length)]}</eu-icon>`
+                },
+                {
+                    tag: 'eu-callout',
+                    axes: {
+                        type: ['default', 'success', 'warning', 'danger', 'note', 'tip']
+                    },
+                    content: (attrs) => `Callout content with type "${attrs.type}"`
+                },
+                {
+                    tag: 'eu-card',
+                    axes: {
+                        label: ['', 'header content']
+                    },
+                    content: (attrs) => `Example card ${attrs.label ? 'with header' : ''}`
+                },
+                {
+                    tag: 'eu-content-switcher',
+                    content: (attrs) => `
+                        <div slot="pages" data-label="Page 1">Page 1 content</div>
+                        <div slot="pages" data-label="Page 2">Page 2 content</div>
+                        <div slot="pages" data-label="Page 3">Page 3 content</div>
+                    `
+                },
+                {
+                    tag: 'eu-divider',
+                    axes: {
+                        orientation: ['horizontal'],
+                        dashed: [false, true]
+                    },
+                    content: (attrs) => `${attrs.dashed ? 'dashed with text' : ''}`
+                },
+                {
+                    tag: 'eu-icon',
+                    fullWidth: true,
+                    axes: {
+                        name: ALL_ICONS
+                    },
+                    baseAttrs: {
+                        style: `font-size: var(--eu-text-lg);`
+                    },
+                    dynamicAttrs: (attrs) => ({
+                        title: attrs.name
+                    }),
+                    content: (attrs) => attrs.name
+                },
+                {
+                    tag: 'eu-input',
+                    axes: {
+                        type: ['text', 'password', 'email', 'number', 'tel', 'search']
+                    },
+                    dynamicAttrs: (attrs) => ({
+                        placeholder: `${attrs.type} input...`
+                    }),
+                    modifiers: ['subtle', 'disabled']
+                },
+                {
+                    tag: 'eu-loader'
+                },
+                {
+                    tag: 'eu-segmented-control',
+                    baseAttrs: {
+                        label: 'Example Segmented Control'
+                    },
+                    content: (attrs) => `
+                        <button>Option 1</button>
+                        <button>Option 2</button>
+                        <button>Option 3</button>
+                        <button>Option 4</button>
+                    `,
+                    modifiers: ['disabled']
+                },
+                {
+                    tag: 'eu-stepper',
+                    axes: {
+                        set: ['', '0:10', 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec']
+                    },
+                    modifiers: ['wrap', 'disabled']
+                },
+                {
+                    tag: 'eu-toggle',
+                    modifiers: ['checked', 'disabled']
+                }
+            ];
+
+
+            // takes an axes object (e.g., { type: ['primary', 'ghost'], align: ['start', 'end'] }) and returns an array of every possible combination
+            function getCombinations(axes = {}) {
+                const entries = Object.entries(axes);
+                if (!entries.length) return [{}];
+                return entries.reduce((acc, [key, values]) =>
+                    acc.flatMap(combo => values.map(val => ({ ...combo, [key]: val }))),
+                [{}]);
+            }
+
+            const root = document.getElementById("demo");
+
+            for (const spec of SPECS) {
+                const card = document.createElement('eu-card');
+                card.className = 'spec-card';
+                if (spec.fullWidth) card.style.gridColumn = '1 / -1';
+
+                // turn modifiers array into checkboxes
+                const modsHTML = (spec.modifiers || []).map(m => `<label><input type="checkbox" data-mod="${m}"> ${m}</label>`).join('');
+                // build card header and empty container
+                card.innerHTML = `
+                    <div class="spec-header" slot="header">
+                        <b>&lt;${spec.tag}&gt;</b>
+                        <div style="display: flex; gap: var(--eu-space-4); font-size: var(--eu-text-sm);">${modsHTML}</div>
+                    </div>
+                    <div class="matrix" style="${spec.columns ? `display: grid; grid-template-columns: repeat(${spec.columns}, 1fr);` : ''}"></div>
+                `;
+
+                const matrix = card.querySelector('.matrix');
+                const combos = getCombinations(spec.axes);
+                
+                // loop through every combination and make the web component
+                for (const combo of combos) {
+                    const el = document.createElement(spec.tag);
+                    const allAttrs = { ...spec.baseAttrs, ...combo, ...(spec.dynamicAttrs ? spec.dynamicAttrs(combo) : {})  };
+                    for (const [k, v] of Object.entries(allAttrs)) {
+                        if (typeof v === 'boolean') {
+                            el.toggleAttribute(k, v);
+                        } else if (v !== null && v !== undefined) {
+                            el.setAttribute(k, v);
+                        }
+                    }
+                    if (spec.content) {
+                        el.innerHTML = spec.content(allAttrs);
+                    }
+                    matrix.appendChild(el);
+                }
+
+                // listen for clicks on modifier checkboxes
+                card.querySelectorAll('input[data-mod]').forEach(cb => {
+                    cb.addEventListener('change', (e) => {
+                        matrix.querySelectorAll(spec.tag).forEach(el => {
+                            el.toggleAttribute(e.target.dataset.mod, e.target.checked);
+                        });
+                    });
+                });
+                root.appendChild(card);
+            }
+
+            // THEME SWITCHER :D
+            document.getElementById("themectrl").addEventListener('eu-change', (e) => {
                 document.documentElement.dataset.theme = e.detail.value;
             });
         </script>
