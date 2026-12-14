@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ether UI Demo</title>
+
+        <link rel="stylesheet" href="/packages/icons/dist/css/ether-icons.css">
+
+        <link rel="stylesheet" href="/packages/ui/src/styles/index.css">
+        <script type="importmap">
+            {
+                "imports": {
+                    "lit": "../assets/lit-3.3.3.bundle.js"
+                }
+            }
+        </script>
+        <script type="module" src="/packages/ui/src/index.js"></script>
+        <style>
+            body {
+                font-family: sans-serif;
+            }
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: var(--eu-space-3) var(--eu-space-6);
+                border-bottom: 1px solid var(--eu-separation);
+            }
+            #demo {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: var(--eu-space-6);
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+                gap: var(--eu-space-6);
+            }
+            .spec-card {
+                border: 1px solid var(--eu-separation);
+                border-radius: var(--eu-radius-sm);
+                padding: var(--eu-space-4);
+                display: flex;
+                flex-direction: column;
+                gap: var(--eu-space-3);
+            }
+            .spec-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+            }
+            .spec-header code {
+                font-size: var(--eu-text-sm);
+                opacity: 0.7;
+            }
+            .matrix {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--eu-space-2);
+                align-items: center;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <b>Kitchen Sink</b>
+            <eu-segmented-control id="themectrl" default="system">
+                <button value="light"><eu-icon>sun</eu-icon></button>
+                <button value="system"><eu-icon>gear</eu-icon></button>
+                <button value="dark"><eu-icon>moon</eu-icon></button>
+            </eu-segmented-control>
+        </header>
+        
+        <main id="demo"></main>
+
+        
+        <script>
+            const SPECS = [
+                {
+                    tag: 'eu-button',
+                    fullWidth: true,
+                    axes: {
+                        type: ['primary', 'secondary', 'ghost', 'subtle', 'flush'],
+                        align: ['start', 'center', 'end', 'between']
+                    },
+                    columns: 4,
+                    modifiers: ['danger', 'loading', 'disabled'],
+                    content: (attrs) => `${attrs.type} (${attrs.align})`
+                }
+            ];
+
+            // takes an axes object (e.g., { type: ['primary', 'ghost'], align: ['start', 'end'] }) and returns an array of every possible combination
+            function getCombinations(axes = {}) {
+                const entries = Object.entries(axes);
+                if (!entries.length) return [{}];
+                return entries.reduce((acc, [key, values]) =>
+                    acc.flatMap(combo => values.map(val => ({ ...combo, [key]: val }))),
+                [{}]);
+            }
+
+            const root = document.getElementById("demo");
+
+            for (const spec of SPECS) {
+                const card = document.createElement('eu-card');
+                card.className = 'spec-card';
+                if (spec.fullWidth) card.style.gridColumn = '1 / -1';
+
+                // turn modifiers array into checkboxes
+                const modsHTML = (spec.modifiers || []).map(m => `<label><input type="checkbox" data-mod="${m}"> ${m}</label>`).join('');
+                // build card header and empty container
+                card.innerHTML = `
+                    <div class="spec-header">
+                        <b>&lt;${spec.tag}&gt;</b>
+                        <div style="display: flex; gap: var(--eu-space-4); font-size: var(--eu-text-sm);">${modsHTML}</div>
+                    </div>
+                    <div class="matrix" style="${spec.columns ? `display: grid; grid-template-columns: repeat(${spec.columns}, 1fr);` : ''}"></div>
+                `;
+
+                const matrix = card.querySelector('.matrix');
+                const combos = getCombinations(spec.axes);
+                
+                // loop through every combination and make the web component
+                for (const combo of combos) {
+                    const el = document.createElement(spec.tag);
+                    const allAttrs = { ...spec.baseAttrs, ...combo };
+                    for (const [k, v] of Object.entries(allAttrs)) {
+                        el.setAttribute(k, v);
+                    }
+                    if (spec.content) {
+                        el.innerHTML = spec.content(allAttrs);
+                    }
+                    matrix.appendChild(el);
+                }
+
+                // listen for clicks on modifier checkboxes
+                card.querySelectorAll('input[data-mod]').forEach(cb => {
+                    cb.addEventListener('change', (e) => {
+                        matrix.querySelectorAll(spec.tag).forEach(el => {
+                            el.toggleAttribute(e.target.dataset.mod, e.target.checked);
+                        });
+                    });
+                });
+                root.appendChild(card);
+            }
+
+            // THEME SWITCHER :D
+            document.getElementById("themectrl").addEventListener('eu-change', (e) => {
+                document.documentElement.dataset.theme = e.detail.value;
+            });
+        </script>
+    </body>
+</html>

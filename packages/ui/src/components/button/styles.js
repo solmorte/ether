@@ -41,9 +41,9 @@ export const styles = css`
     }
 
     /* ALIGN attr */
-    :host([align="start"]) {justify-content: flex-start;}
-    :host([align="end"]) {justify-content: flex-end;}
-    :host([align="between"]) {justify-content: space-between;}
+    :host([align="start"]) button {justify-content: flex-start;}
+    :host([align="end"]) button {justify-content: flex-end;}
+    :host([align="between"]) button {justify-content: space-between;}
 
     /* TYPE attr */
     :host(:not([type])), :host([type="primary"]) {
