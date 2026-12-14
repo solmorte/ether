@@ -13,8 +13,7 @@ The current project includes 12 UI components, the separate `@etherui/icons` pac
 
 # Demo
 
-- A work-in-progress documentation site built using Ether can be found at https://etherui.surge.sh/docs.
-- You can also tinker with a demo at the [codepen](https://codepen.io/editor/wraithc0de/pen/01a21f9b-8319-77be-91b0-5e7f0e0874f3).
+- A kitchen sink demo of the project can be found at https://etherui.surge.sh/demo/
 
 ![screenshot of package working](image.png)
 
