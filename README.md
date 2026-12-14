@@ -5,6 +5,12 @@ A lightweight library of reusable web components and icons for building consiste
 ## Why I made it
 I have yet to find a web components library that's easy to use and isn't super bloated, so I decided to make my own (also as an excuse to learn Lit and other web component things).
 
+## What I built for Hack Club Terra
+
+Ether is my Terra project, a lightweight UI library made with Lit. It brings together reusable web components, shared design tokens, and a companion icon font so developers can build a consistent interface without using a large and perhaps bloated UI framework.
+
+The current project includes 12 UI components, the separate `@etherui/icons` package, and a (work in progress) demo and documentation site. The UI package's 0.3.0 work is still in progress: the date picker is a shell without date selection.
+
 # Demo
 
 - A work-in-progress documentation site built using Ether can be found at https://etherui.surge.sh/docs.
@@ -14,71 +20,55 @@ I have yet to find a web components library that's easy to use and isn't super b
 
 # Getting started
 
-The package has not been published to package providers yet, but will be once complete. In the meantime, use the cdn links.
+The latest published version of both `@etherui/ui` and `@etherui/icons` is currently `0.3.0`.
 
-Load Ether's UI bundle and styles, plus the font stylesheet if you plan to use `<eu-icon>`:
+Install the published UI package and its Lit peer dependency:
+
+```sh
+npm install @etherui/ui lit
+```
+
+Install the icon package if you use `<eu-icon>` or components with icons:
+
+```sh
+npm install @etherui/icons
+```
+
+With a bundler that supports CSS imports, load the packages like this:
+
+```js
+import '@etherui/ui';
+import '@etherui/ui/styles.css';
+import '@etherui/icons'; // Optional; required for icon glyphs.
+```
+
+You can also use the deployed CDN build:
+
 
 ```html
 <link rel="stylesheet" href="https://etherui.surge.sh/cdn/ui/ether.min.css">
 <script type="module" src="https://etherui.surge.sh/cdn/ui/ether.min.js"></script>
-
 <link rel="stylesheet" href="https://etherui.surge.sh/cdn/icons/ether-icons.min.css">
 ```
 
 # Components
 
-## Button `<eu-button>`
-A customizable button-type element.
+| Element | Description | Status |
+|---|---|---|
+| `<eu-button>` | Customizable button with variants, alignment, danger, and loading states. | Available |
+| `<eu-callout>` | Highlighted message with a type-specific icon and optional custom header. | Available |
+| `<eu-card>` | Content container with an optional label or slotted header. | Available |
+| `<eu-content-switcher>` | Tabbed panels labeled from their `data-label` attributes. | Available |
+| `<eu-date-picker>` | Date-picker trigger and popup shell. | Work in progress; date selection is not implemented. |
+| `<eu-divider>` | Horizontal or vertical separator, with optional text and dashed styling. | Available |
+| `<eu-icon>` | Icon-font glyph by name; requires the Ether Icons stylesheet. | Available |
+| `<eu-input>` | Text, password, email, number, `tel`, or search input. | Available |
+| `<eu-loader>` | Loading spinner. | Available |
+| `<eu-segmented-control>` | Mutually exclusive button options with a moving active indicator. | Available |
+| `<eu-stepper>` | Increment/decrement control for numeric ranges or comma-separated values. | Available |
+| `<eu-toggle>` | Binary on/off switch. | Available |
 
-| Attribute | Supported Values |
-|-----------|------------------|
-| `type`    | `primary` (default) `secondary` `ghost` `subtle` `flush` |
-| `align`   | `start` `center` (default) `end` `between` |
-
-## Callout `<eu-callout>`
-A highlighted box used to draw attention to specific information.
-
-| Attribute | Supported Values |
-|-----------|------------------|
-| `type`    | `success`, `warning`, `danger`, `note`, `tip` |
-| `title`   | Any string. |
-
-| Slot      | Purpose/Usage |
-|-----------|---------------|
-| default/none | Callout content, supports rich elements as well as plain text.
-| `icon` | Used to override the default icon mapped to the specified type. Can be any named icon from Ether Icons. |
-
-## Divider `<eu-divider>`
-A visual separator line used to divide content horizontally or vertically.
-
-| Attribute | Supported Values |
-|-----------|------------------|
-| `orientation` | `horizontal` (default) `vertical` |
-| `dashed` | Exclude for solid style. |
-
-| Slot | Purpose/Usage |
-|------|---------------|
-| default | Must be plain text, displays in center of divider. |
-
-## Icon `<eu-icon>`
-Displays an icon by name, for example `<eu-icon>check</eu-icon>`. The icon font stylesheet must also be loaded. See the [icons page](https://etherui.surge.sh/icons/) for currently available icons - I'll make a proper icon browser in the future.
-
-## Loader `<eu-loader>`
-Displays a loading spinner. Does not currently support multiple types.
-
-## Segmented Control `<eu-segmented-control>`
-A linear set of two or more mutually exclusive options with an active indicator.
-
-| Attribute | Supported Values |
-|-----------|------------------|
-| `type`    | `monochrome` (default) `primary` |
-| `default` | Any existing button value or index. |
-| `value`   | Any existing button value or index. Can be read and changed programmatically. |
-
-Its options must be buttons with an optional `value` attribute, supporting names or numbers.
-
-## Toggle `<eu-toggle>`
-A binary on/off switch.
+See the [UI package README](packages/ui/README.md) for component examples, attributes, and events. See the [icons package README](packages/icons/README.md) for icon setup and available names.
 
 # Tokens
 Global Ether variables for spacing, colors, and timing.
@@ -98,6 +88,7 @@ Global Ether variables for spacing, colors, and timing.
 | `--eu-success` | `light-dark(#4ec157, #327631)` |
 | `--eu-danger` | `light-dark(#ec5e5e, #bf3b3b)` |
 | `--eu-warning` | `light-dark(#d5ac44, #956e09)` |
+| `--eu-tip` | `light-dark(#c879ef, #8c1eae)` |
 | Scale & Sizing ||
 | `--eu-space-[0-8]` | `[0, 0.125, 0.25, 0.5, 0.75, 1, 1.5, 2, 4]rem` |
 | `--eu-size-[sm, md, lg]` | `[1.75, 2.25, 2.75]rem` |
@@ -105,6 +96,7 @@ Global Ether variables for spacing, colors, and timing.
 | `--eu-text-[tiny, sm, md, normal, lg]` | `[0.5, 0.75, 0.9, 1, 1.2]rem` |
 | Utility ||
 | `--eu-transition` | `0.2s` |
+| `--eu-focus-ring` | `#ff0000` |
 
 # Development
 
@@ -120,7 +112,7 @@ npm install
 ### Icon Package
 
 ```sh
-npm run build --workspace @ether/icons
+npm run build --workspace @etherui/icons
 ```
 
 The generated files are written to `packages/icons/dist/`:
@@ -140,7 +132,7 @@ packages/icons/dist/
 ### UI Package
 
 ```sh
-npm run build --workspace @ether/ui
+npm run build --workspace @etherui/ui
 ```
 
 The generated files are written to `packages/ui/dist/`:
