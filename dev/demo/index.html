@@ -32,12 +32,14 @@
                 max-width: 1100px;
                 margin: 0 auto;
                 padding: var(--eu-space-6);
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-                gap: var(--eu-space-6);
+                columns: 460px;
+                column-gap: var(--eu-space-6);
             }
             .spec-card {
                 --eu-card-padding: var(--eu-space-4);
+                break-inside: avoid;
+                display: block;
+                margin-bottom: var(--eu-space-6);
             }
             .spec-header {
                 display: flex;
@@ -55,7 +57,7 @@
                 gap: var(--eu-space-2);
                 align-items: center;
             }
-            eu-button {
+            eu-button:not([icon]) {
                 width: 100%;
             }
         </style>
@@ -88,6 +90,18 @@
                     columns: 4,
                     modifiers: ['danger', 'loading', 'disabled'],
                     content: (attrs) => `<span>${attrs.type} (${attrs.align})</span> <eu-icon>${ALL_ICONS[Math.floor(Math.random()*ALL_ICONS.length)]}</eu-icon>`
+                },
+                {
+                    tag: 'eu-button',
+                    desc: 'icon-only',
+                    axes: {
+                        type: ['primary', 'secondary', 'ghost', 'subtle']
+                    },
+                    baseAttrs: {
+                        icon: ['']
+                    },
+                    modifiers: ['danger', 'loading', 'disabled'],
+                    content: (attrs) => `<eu-icon>${ALL_ICONS[Math.floor(Math.random()*ALL_ICONS.length)]}</eu-icon>`
                 },
                 {
                     tag: 'eu-callout',
@@ -194,7 +208,8 @@
                 // build card header and empty container
                 card.innerHTML = `
                     <div class="spec-header" slot="header">
-                        <b>&lt;${spec.tag}&gt;</b>
+                        <b>&lt;${spec.tag}&gt; <span>${spec.desc ?? ''}</span></b>
+                        
                         <div style="display: flex; gap: var(--eu-space-4); font-size: var(--eu-text-sm);">${modsHTML}</div>
                     </div>
                     <div class="matrix" style="${spec.columns ? `display: grid; grid-template-columns: repeat(${spec.columns}, 1fr);` : ''}"></div>

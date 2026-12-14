@@ -41,7 +41,12 @@ export class EtherButton extends LitElement {
          * Appends a loader to the button.
          * @type { boolean }
          */
-        loading: { type: Boolean }
+        loading: { type: Boolean },
+        /**
+         * Whether the button is only an icon.
+         * @type { boolean }
+         */
+        icon: { type: Boolean }
     }
 
     static styles = [base, styles];
@@ -56,7 +61,7 @@ export class EtherButton extends LitElement {
         return html`
             <button>
                 <eu-loader ?hidden="${!this.loading}"></eu-loader>
-                <slot></slot>
+                <slot ?hidden="${this.icon && this.loading}"></slot>
             </button>
         `;
     }

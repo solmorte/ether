@@ -96,4 +96,8 @@ export const styles = css`
             --_color: var(--eu-danger);
         }
     }
+
+    :host([icon]) {
+        aspect-ratio: 1/1;
+    }
 `;
