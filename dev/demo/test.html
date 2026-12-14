@@ -62,7 +62,7 @@
     </head>
     <body>
         <header>
-            <b>Kitchen Sink</b>
+            <b>Ether Demo</b>
             <eu-segmented-control id="themectrl" default="system">
                 <button value="light"><eu-icon>sun</eu-icon></button>
                 <button value="system"><eu-icon>gear</eu-icon></button>
@@ -73,7 +73,10 @@
         <main id="demo"></main>
 
         
-        <script>
+        <script type="module">
+            const iconManifest = await fetch('/cdn/icons/ether-icons.json').then(r => r.json());
+            const ALL_ICONS = Object.keys(iconManifest);
+
             const SPECS = [
                 {
                     tag: 'eu-button',
@@ -101,15 +104,40 @@
                     content: (attrs) => `Example card ${attrs.label ? 'with header' : ''}`
                 },
                 {
+                    tag: 'eu-content-switcher',
+                    content: (attrs) => `
+                        <div slot="pages" data-label="Page 1">Page 1 content</div>
+                        <div slot="pages" data-label="Page 2">Page 2 content</div>
+                        <div slot="pages" data-label="Page 3">Page 3 content</div>
+                    `
+                },
+                {
                     tag: 'eu-divider',
                     axes: {
-                        orientation: ['horizontal', 'vertical'],
+                        orientation: ['horizontal'],
                         dashed: [false, true]
-                    }
+                    },
+                    content: (attrs) => `${attrs.dashed ? 'dashed with text' : ''}`
+                },
+                {
+                    tag: 'eu-icon',
+                    axes: {
+                        name: ALL_ICONS
+                    },
+                    content: (attrs) => attrs.name
+                },
+                {
+                    tag: 'eu-input',
+                    axes: {
+                        type: ['text', 'password', 'email', 'number', 'tel', 'search']
+                    },
+                    dynamicAttrs: (attrs) => ({
+                        placeholder: `${attrs.type} input...`
+                    })
                 }
             ];
-        </script>
-        <script>
+
+
             // takes an axes object (e.g., { type: ['primary', 'ghost'], align: ['start', 'end'] }) and returns an array of every possible combination
             function getCombinations(axes = {}) {
                 const entries = Object.entries(axes);
@@ -143,7 +171,7 @@
                 // loop through every combination and make the web component
                 for (const combo of combos) {
                     const el = document.createElement(spec.tag);
-                    const allAttrs = { ...spec.baseAttrs, ...combo };
+                    const allAttrs = { ...spec.baseAttrs, ...combo, ...(spec.dynamicAttrs ? spec.dynamicAttrs(combo) : {})  };
                     for (const [k, v] of Object.entries(allAttrs)) {
                         if (typeof v === 'boolean') {
                             el.toggleAttribute(k, v);
