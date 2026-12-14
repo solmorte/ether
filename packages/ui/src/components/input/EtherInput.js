@@ -38,7 +38,12 @@ export class EtherInput extends LitElement {
          * Placeholder string, functions the same as HTML's `placeholder` attribute, mirrors to internal input element.
          * @type { string }
          */
-        placeholder: { type: String, reflect: true }
+        placeholder: { type: String, reflect: true },
+        /**
+         * Whether the input is disabled.
+         * @type { boolean }
+         */
+        disabled : { type: Boolean }
     };
 
     static styles = [base, styles];
@@ -50,6 +55,7 @@ export class EtherInput extends LitElement {
         this.step = 1;
         this.autocomplete = 'off';
         this.placeholder = '';
+        this.disabled = false;
     }
         
     _onInput(e) {
@@ -65,32 +71,32 @@ export class EtherInput extends LitElement {
         switch (this.type) {
             case 'text':
                 inp = html`
-                    <input type="text" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder}>
+                    <input type="text" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder} ?disabled=${this.disabled}>
                 `;
                 break;
             case 'password':
                 inp = html`
-                    <input type="password" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder}>
+                    <input type="password" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder} ?disabled=${this.disabled}>
                 `;
                 break;
             case 'email':
                 inp = html`
-                    <input type="email" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder}>
+                    <input type="email" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder} ?disabled=${this.disabled}>
                 `;
                 break;
             case 'number':
                 inp = html`
-                    <input type="number" value=${this.value} step=${this.step} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder}>
+                    <input type="number" value=${this.value} step=${this.step} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder} ?disabled=${this.disabled}>
                 `;
                 break;
             case 'tel':
                 inp = html`
-                    <input type="tel" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder}>
+                    <input type="tel" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder} ?disabled=${this.disabled}>
                 `;
                 break;
             case 'search':
                 inp = html`
-                    <input type="search" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder}>
+                    <input type="search" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur} placeholder=${this.placeholder} ?disabled=${this.disabled}>
                 `;
                 break;
             default:

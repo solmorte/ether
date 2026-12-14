@@ -46,7 +46,12 @@ export class EtherButton extends LitElement {
          * Whether the button is only an icon.
          * @type { boolean }
          */
-        icon: { type: Boolean }
+        icon: { type: Boolean },
+        /**
+         * Whether the button is disabled for the user.
+         * @type { boolean }
+         */
+        disabled: { type: Boolean }
     }
 
     static styles = [base, styles];
@@ -55,13 +60,14 @@ export class EtherButton extends LitElement {
         super();
         this.type = 'primary';
         this.align = 'center';
+        this.disabled = false;
     }
 
     render() {
         return html`
-            <button>
+            <button ?disabled=${this.disabled}>
                 <eu-loader ?hidden="${!this.loading}"></eu-loader>
-                <slot ?hidden="${this.icon && this.loading}"></slot>
+                <slot></slot>
             </button>
         `;
     }

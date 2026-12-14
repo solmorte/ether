@@ -34,6 +34,8 @@ export const styles = css`
         background-color: var(--_bg-base);
         color: var(--_color);
         transition: background-color var(--_transition-length) ease;
+        font: inherit;
+        line-height: 1;
     }
 
     button:hover {
@@ -97,7 +99,34 @@ export const styles = css`
         }
     }
 
-    :host([icon]) {
+    :host([icon]) button {
         aspect-ratio: 1/1;
+        padding:  var(--eu-btn-padding, var(--eu-space-3));
+    }
+
+    :host([icon]) button {
+        position: relative;
+        font: inherit;
+    }
+
+    :host([icon]) slot::slotted(eu-icon) {
+        display: block;
+        width: 1em;
+        height: 1em;
+        line-height: 1;
+    }
+
+    :host([icon]) eu-loader {
+        font-size: 1em;
+    }
+
+    :host([icon][loading]) slot::slotted(*) {
+        visibility: hidden;
+    }
+
+    :host([icon][loading]) eu-loader {
+        position: absolute;
+        inset: 0;
+        margin: auto;
     }
 `;
