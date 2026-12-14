@@ -5,8 +5,8 @@ import { styles } from './styles.js';
 
 const typeIcons = {
     success: "check-circle",
-    warning: "link",
-    danger: "alert-triangle",
+    warning: "alert-triangle",
+    danger: "x-circle",
     note: "info-circle",
     tip: "lightbulb"
 };

@@ -88,9 +88,17 @@
                     columns: 4,
                     modifiers: ['danger', 'loading', 'disabled'],
                     content: (attrs) => `${attrs.type} (${attrs.align})`
+                },
+                {
+                    tag: 'eu-callout',
+                    axes: {
+                        type: ['default', 'success', 'warning', 'danger', 'note', 'tip']
+                    },
+                    content: (attrs) => `Callout content with type "${attrs.type}"`
                 }
             ];
-
+        </script>
+        <script>
             // takes an axes object (e.g., { type: ['primary', 'ghost'], align: ['start', 'end'] }) and returns an array of every possible combination
             function getCombinations(axes = {}) {
                 const entries = Object.entries(axes);

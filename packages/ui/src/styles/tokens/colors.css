@@ -13,6 +13,7 @@
     --eu-success: light-dark(#4ec157, #327631);
     --eu-danger: light-dark(#ec5e5e, #bf3b3b);
     --eu-warning: light-dark(#d5ac44, #956e09);
+    --eu-tip: light-dark(#c879ef, #8c1eae);
 }
 
 :root[data-theme="light"] {

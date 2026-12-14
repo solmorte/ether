@@ -28,6 +28,7 @@ export const styles = css`
         display: flex;
         align-items: center;
         gap: var(--eu-space-2);
+        color: var(--_color);
     }
 
     :host([type="note"]) {
