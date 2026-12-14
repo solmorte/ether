@@ -12,6 +12,7 @@ export const styles = css`
         --_focus: var(--eu-input-focus, var(--eu-accent));
         --_radius: var(--eu-input-radius, var(--eu-radius-sm));
         --_height: var(--eu-input-height, 1.5em);
+        --_text-align: var(--eu-input-align, left);
     }
 
     :host([subtle]) {
@@ -32,6 +33,7 @@ export const styles = css`
             border: none;
             outline: none;
             width: 100%;
+            text-align: var(--_text-align);
         }
 
         &:hover {

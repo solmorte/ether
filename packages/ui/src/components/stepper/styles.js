@@ -15,6 +15,7 @@ export const styles = css`
     eu-input {
         flex: 1 1 auto;
         min-width: 1em;
+        --eu-input-align: center;
     }
 
     eu-button {
