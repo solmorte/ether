@@ -41,8 +41,8 @@ export class EtherDatePicker extends LitElement {
             </div>
             <section>
                 <header>
-                    <eu-stepper type="set" items="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec", default="Dec"></eu-stepper>
-                    <eu-stepper type="num" range="-Infinity,Infinity" default="2026"></eu-stepper>
+                    <eu-stepper set="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" value="Dec" wrap></eu-stepper>
+                    <eu-stepper set="-Infinity:Infinity" value="2026"></eu-stepper>
                 </header>
                 <main>
                     

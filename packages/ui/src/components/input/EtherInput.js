@@ -28,7 +28,12 @@ export class EtherInput extends LitElement {
          * Increment size on number input.
          * @type { Number }
          */
-        step: { type: Number, reflect: true }
+        step: { type: Number, reflect: true },
+        /**
+         * Autocomplete setting, functions the same as HTML's `autocomplete` attribute, mirrors to internal input element.
+         * @type { string }
+         */
+        autocomplete: { type: String }
     };
 
     static styles = [base, styles];
@@ -38,6 +43,15 @@ export class EtherInput extends LitElement {
         this.type = 'text';
         this.value = '';
         this.step = 1;
+        this.autocomplete = 'off';
+    }
+        
+    _onInput(e) {
+        this.value = e.target.value;
+    }
+
+    _onBlur() {
+        this.dispatchEvent(new FocusEvent('blur', { bubbles: false, composed: false }));
     }
 
     render() {
@@ -45,17 +59,17 @@ export class EtherInput extends LitElement {
         switch (this.type) {
             case 'text':
                 inp = html`
-                    <input type="text" value=${this.value}>
+                    <input type="text" .value=${this.value} @input=${this._onInput} @focusout=${this._onBlur}>
                 `;
                 break;
             case 'password':
                 inp = html`
-                    <input type="password" value=${this.value}>
+                    <input type="password" .value=${this.value}>
                 `;
                 break;
             case 'email':
                 inp = html`
-                    <input type="email" value=${this.value}>
+                    <input type="email" .value=${this.value}>
                 `;
                 break;
             case 'number':
@@ -65,12 +79,12 @@ export class EtherInput extends LitElement {
                 break;
             case 'tel':
                 inp = html`
-                    <input type="tel" value=${this.value}>
+                    <input type="tel" .value=${this.value}>
                 `;
                 break;
             case 'search':
                 inp = html`
-                    <input type="search" value=${this.value}>
+                    <input type="search" .value=${this.value}>
                 `;
                 break;
             default:
@@ -79,7 +93,7 @@ export class EtherInput extends LitElement {
                 `;
                 break;
         }
-        
+
         return html`
             <div class="wrapper">
                 ${inp}
