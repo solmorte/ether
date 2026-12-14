@@ -3,7 +3,6 @@ import { css } from 'lit';
 export const styles = css`
     :host {
         width: var(--_width);
-        border: 1px solid var(--_border);
 
         --_border: var(--eu-card-border, var(--eu-separation));
         --_padding: var(--eu-card-padding, var(--eu-space-2) var(--eu-space-3));
@@ -12,6 +11,7 @@ export const styles = css`
     }
 
     section {
+        border: 1px solid var(--_border);
         border-radius: var(--_radius);
         width: 100%;
 

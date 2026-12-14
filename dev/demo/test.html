@@ -37,9 +37,7 @@
                 gap: var(--eu-space-6);
             }
             .spec-card {
-                border: 1px solid var(--eu-separation);
-                border-radius: var(--eu-radius-sm);
-                padding: var(--eu-space-4);
+                --eu-card-padding: var(--eu-space-4);
                 display: flex;
                 flex-direction: column;
                 gap: var(--eu-space-3);
@@ -48,6 +46,7 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: baseline;
+                padding: var(--eu-space-3) var(--eu-space-4);
             }
             .spec-header code {
                 font-size: var(--eu-text-sm);
@@ -58,6 +57,9 @@
                 flex-wrap: wrap;
                 gap: var(--eu-space-2);
                 align-items: center;
+            }
+            eu-button {
+                width: 100%;
             }
         </style>
     </head>
@@ -109,7 +111,7 @@
                 const modsHTML = (spec.modifiers || []).map(m => `<label><input type="checkbox" data-mod="${m}"> ${m}</label>`).join('');
                 // build card header and empty container
                 card.innerHTML = `
-                    <div class="spec-header">
+                    <div class="spec-header" slot="header">
                         <b>&lt;${spec.tag}&gt;</b>
                         <div style="display: flex; gap: var(--eu-space-4); font-size: var(--eu-text-sm);">${modsHTML}</div>
                     </div>
