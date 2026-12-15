@@ -37,6 +37,8 @@ function getIconStylesheet() {
  * 
  * @tagname eu-icon
  * @slot - Name of the icon.
+ * @cssprop [--eu-icon-color=var(--eu-host-color, var(--eu-text, inherit))] - Icon color.
+ * @cssprop [--eu-icon-size=inherit] - Icon font size.
  */
 export class EtherIcon extends LitElement {
     static properties = {

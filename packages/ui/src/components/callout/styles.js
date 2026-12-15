@@ -2,7 +2,7 @@ import { css } from 'lit';
 
 export const styles = css`
     :host {
-        width: var(--_width);
+        width: var(--eu-callout-host-width, var(--_width));
 
         --_color: var(--eu-accent);
         --_border: var(--eu-callout-border, var(--_border-thickness) solid var(--_border-color));
@@ -14,9 +14,9 @@ export const styles = css`
     }
 
     .wrapper {
-        width: 100%;
+        width: var(--eu-callout-wrapper-width, 100%);
         border: var(--_border);
-        border-left: var(--eu-space-2) solid var(--_border-color);
+        border-left: var(--eu-callout-accent-border, var(--eu-space-2) solid var(--_border-color));
         border-radius: var(--_radius);
     }
 
@@ -25,29 +25,36 @@ export const styles = css`
     }
 
     header {
-        display: flex;
-        align-items: center;
-        gap: var(--eu-space-2);
-        color: var(--_color);
+        display: var(--eu-callout-header-display, flex);
+        align-items: var(--eu-callout-header-align-items, center);
+        gap: var(--eu-callout-header-gap, var(--eu-space-2));
+        color: var(--eu-callout-header-color, var(--_color));
+        background: var(--eu-callout-header-bg, transparent);
+        border-bottom: var(--eu-callout-header-border-bottom, none);
+    }
+
+    main {
+        color: var(--eu-callout-main-color, inherit);
+        background: var(--eu-callout-main-bg, transparent);
     }
 
     :host([type="note"]) {
-        --_color: var(--eu-accent);
+        --_color: var(--eu-callout-note-color, var(--eu-accent));
     }
 
     :host([type="tip"]) {
-        --_color: var(--eu-tip);
+        --_color: var(--eu-callout-tip-color, var(--eu-tip));
     }
 
     :host([type="success"]) {
-        --_color: var(--eu-success);
+        --_color: var(--eu-callout-success-color, var(--eu-success));
     }
 
     :host([type="warning"]) {
-        --_color: var(--eu-warning);
+        --_color: var(--eu-callout-warning-color, var(--eu-warning));
     }
 
     :host([type="danger"]) {
-        --_color: var(--eu-danger);
+        --_color: var(--eu-callout-danger-color, var(--eu-danger));
     }
 `;

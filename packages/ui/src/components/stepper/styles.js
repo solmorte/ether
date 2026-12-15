@@ -2,8 +2,8 @@ import { css } from 'lit';
 
 export const styles = css`
     :host {
-        display: flex;
-        align-items: center;
+        display: var(--eu-stepper-display, flex);
+        align-items: var(--eu-stepper-align-items, center);
         width: var(--_width);
         gap: var(--_gap);
 
@@ -13,16 +13,16 @@ export const styles = css`
     }
 
     eu-input {
-        flex: 1 1 auto;
-        min-width: 1em;
-        --eu-input-align: center;
+        flex: var(--eu-stepper-input-flex, 1 1 auto);
+        min-width: var(--eu-stepper-input-min-width, 1em);
+        --eu-input-align: var(--eu-stepper-input-align, center);
     }
 
     eu-button {
-        flex: 0 0 auto;
-        aspect-ratio: 1/1;
+        flex: var(--eu-stepper-button-flex, 0 0 auto);
+        aspect-ratio: var(--eu-stepper-button-aspect-ratio, 1/1);
         height: var(--_btn-size);
 
-        --eu-btn-padding: 0;
+        --eu-btn-padding: var(--eu-stepper-button-padding, 0);
     }
 `;

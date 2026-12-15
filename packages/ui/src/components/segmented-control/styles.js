@@ -2,12 +2,12 @@ import { css } from 'lit';
 
 export const styles = css`
     :host {
-        display: flex;
-        position: relative;
+        display: var(--eu-segctrl-display, flex);
+        position: var(--eu-segctrl-position, relative);
         background: var(--_bg);
         border: var(--_border);
         border-radius: var(--_radius);
-        width: fit-content;
+        width: var(--eu-segctrl-width, fit-content);
 
         --_bg: var(--eu-segctrl-bg, transparent);
         --_bg-hover: color-mix(in oklch, var(--_bg) 85%, var(--_color));
@@ -24,25 +24,25 @@ export const styles = css`
     }
 
     .track {
-        display: flex;
+        display: var(--eu-segctrl-track-display, flex);
         gap: var(--_gap);
         padding: var(--_padding-ext);
-        position: relative;
+        position: var(--eu-segctrl-track-position, relative);
     }
 
     ::slotted(button) {
-        position: relative;
-        z-index: 1;
-        border: none;
-        background-color: transparent;
+        position: var(--eu-segctrl-option-position, relative);
+        z-index: var(--eu-segctrl-option-z-index, 1);
+        border: var(--eu-segctrl-option-border, none);
+        background-color: var(--eu-segctrl-option-bg, transparent);
         border-radius: var(--_radius);
         padding: var(--_padding-int);
-        cursor: pointer;
-        transition: background-color var(--eu-transition) ease, color var(--eu-transition) ease;
+        cursor: var(--eu-segctrl-option-cursor, pointer);
+        transition: var(--eu-segctrl-option-transition, background-color var(--eu-transition) ease, color var(--eu-transition) ease);
     }
 
     ::slotted(button[aria-checked="false"]:hover) {
-        background-color: var(--_bg-hover);
+        background-color: var(--eu-segctrl-option-hover-bg, var(--_bg-hover));
     }
 
     ::slotted(button[aria-checked="true"]) {
@@ -50,20 +50,20 @@ export const styles = css`
     }
 
     .indicator {
-        position: absolute;
-        z-index: 0;
-        top: var(--_padding-ext);
-        bottom: var(--_padding-ext);
-        left: 0;
-        background: var(--_color);
+        position: var(--eu-segctrl-indicator-position, absolute);
+        z-index: var(--eu-segctrl-indicator-z-index, 0);
+        top: var(--eu-segctrl-indicator-top, var(--_padding-ext));
+        bottom: var(--eu-segctrl-indicator-bottom, var(--_padding-ext));
+        left: var(--eu-segctrl-indicator-left, 0);
+        background: var(--eu-segctrl-indicator-bg, var(--_color));
         border-radius: var(--_radius);
-        pointer-events: none;
-        transition: transform var(--eu-transition) ease, width var(--eu-transition) ease;
+        pointer-events: var(--eu-segctrl-indicator-pointer-events, none);
+        transition: var(--eu-segctrl-indicator-transition, transform var(--eu-transition) ease, width var(--eu-transition) ease);
     }
 
     :host([type="primary"]) {
         .indicator {
-            background: var(--eu-primary);
+            background: var(--eu-segctrl-primary-indicator-bg, var(--eu-primary));
         }
     }
 `;

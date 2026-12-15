@@ -18,6 +18,27 @@ import { styles } from './styles.js';
  * @cssprop [--eu-segctrl-padding-ext=var(--eu-space-2)] - Outer padding between the container border and the options.
  * @cssprop [--eu-segctrl-padding-int=var(--eu-space-2) var(--eu-space-3)] - Inner padding applied to each slotted button.
  * @cssprop [--eu-segctrl-gap=var(--eu-space-1)] - Spacing between individual options.
+ * @cssprop [--eu-segctrl-display=flex] - Display mode of the custom element.
+ * @cssprop [--eu-segctrl-width=fit-content] - Width of the custom element.
+ * @cssprop [--eu-segctrl-track-display=flex] - Track display mode.
+ * @cssprop [--eu-segctrl-option-position=relative] - Positioning mode of each option.
+ * @cssprop [--eu-segctrl-option-z-index=1] - Stacking order of each option.
+ * @cssprop [--eu-segctrl-option-border=none] - Border of each option.
+ * @cssprop [--eu-segctrl-option-bg=transparent] - Background of each option.
+ * @cssprop [--eu-segctrl-option-cursor=pointer] - Cursor shown over each option.
+ * @cssprop [--eu-segctrl-option-transition=background-color var(--eu-transition) ease, color var(--eu-transition) ease] - Option transitions.
+ * @cssprop [--eu-segctrl-option-hover-bg=color-mix(in oklch, var(--eu-segctrl-bg) 85%, var(--eu-segctrl-color))] - Unselected option hover background.
+ * @cssprop [--eu-segctrl-position=relative] - Positioning mode of the custom element.
+ * @cssprop [--eu-segctrl-track-position=relative] - Track positioning mode.
+ * @cssprop [--eu-segctrl-indicator-position=absolute] - Active indicator positioning mode.
+ * @cssprop [--eu-segctrl-indicator-z-index=0] - Active indicator stacking order.
+ * @cssprop [--eu-segctrl-indicator-top=var(--eu-segctrl-padding-ext)] - Active indicator top offset.
+ * @cssprop [--eu-segctrl-indicator-bottom=var(--eu-segctrl-padding-ext)] - Active indicator bottom offset.
+ * @cssprop [--eu-segctrl-indicator-left=0] - Active indicator left offset.
+ * @cssprop [--eu-segctrl-indicator-bg=var(--eu-segctrl-color)] - Active indicator background.
+ * @cssprop [--eu-segctrl-indicator-pointer-events=none] - Active indicator pointer event behavior.
+ * @cssprop [--eu-segctrl-indicator-transition=transform var(--eu-transition) ease, width var(--eu-transition) ease] - Active indicator transitions.
+ * @cssprop [--eu-segctrl-primary-indicator-bg=var(--eu-primary)] - Active indicator background for primary type.
  * @slot - Buttons/options.
  * @fires {CustomEvent<{ value: string, index: number, button: HTMLButtonElement }>} eu-change - Fired when the selected option changes.
  */

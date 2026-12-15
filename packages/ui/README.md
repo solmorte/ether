@@ -164,7 +164,33 @@ The `checked` attribute reflects the toggle state.
 
 ## Styling
 
-Load `@etherui/ui/styles.css` to use the component styles and default design tokens. Customize a component with its documented `--eu-*` CSS custom properties, or override the global tokens on `:root`.
+Load `@etherui/ui/styles.css` to use the component styles and default design tokens. Set component-specific `--eu-*` custom properties on the element; they are inherited by the component's internal elements, so most styling does not require `::part`. Component property names and defaults are listed in each component's CSS documentation in `packages/ui/src/components/`.
+
+For example, card and callout headers can be styled independently, including their bottom borders:
+
+```css
+eu-card {
+  --eu-card-header-bg: var(--eu-secondary);
+  --eu-card-header-color: var(--eu-bg);
+  --eu-card-header-border-bottom: 2px solid var(--eu-accent);
+}
+
+eu-callout {
+  --eu-callout-header-bg: color-mix(in oklch, var(--eu-accent) 10%, transparent);
+  --eu-callout-header-border-bottom: 1px solid var(--eu-accent);
+}
+```
+
+Shared defaults from the component base styles can also be overridden:
+
+- `--eu-box-sizing` controls component and internal element box sizing (`border-box` by default).
+- `--eu-host-color` controls the default host text color (`var(--eu-text, inherit)`).
+- `--eu-font-smoothing` controls host font smoothing (`antialiased`).
+- `--eu-hidden-display` controls the display value for hidden components (`none`).
+- `--eu-disabled-opacity`, `--eu-disabled-pointer-events`, and `--eu-disabled-cursor` control the disabled appearance and interaction defaults.
+- `--eu-focus-outline`, `--eu-focus-outline-offset`, and `--eu-focus-outline-hidden` control shared focus outlines.
+
+Global design tokens can still be overridden on `:root`.
 
 ## Development
 

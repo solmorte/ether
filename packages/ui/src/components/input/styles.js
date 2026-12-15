@@ -2,7 +2,7 @@ import { css } from 'lit';
 
 export const styles = css`
     :host {
-        display: block;
+        display: var(--eu-input-display, block);
         height: var(--_height);
 
         --_border-thickness: var(--eu-input-border-thickness, 1px);
@@ -16,7 +16,7 @@ export const styles = css`
     }
 
     :host([subtle]) {
-        --_border-color: transparent;
+        --_border-color: var(--eu-input-subtle-border-color, transparent);
     }
 
     .wrapper {
@@ -24,15 +24,16 @@ export const styles = css`
 
         border: var(--_border);
         border-radius: var(--_radius);
-        transition: border-color 0.15s ease;
-        display: flex;
-        height: 100%;
+        background: var(--eu-input-bg, transparent);
+        transition: var(--eu-input-transition, border-color 0.15s ease);
+        display: var(--eu-input-wrapper-display, flex);
+        height: var(--eu-input-wrapper-height, 100%);
 
         input {
-            background: none;
-            border: none;
-            outline: none;
-            width: 100%;
+            background: var(--eu-input-field-bg, none);
+            border: var(--eu-input-field-border, none);
+            outline: var(--eu-input-field-outline, none);
+            width: var(--eu-input-field-width, 100%);
             text-align: var(--_text-align);
         }
 
@@ -45,11 +46,11 @@ export const styles = css`
         }
 
         ::slotted(eu-button) {
-            flex: 0;
+            flex: var(--eu-input-slotted-button-flex, 0);
         }
     }
 
     :host([subtle]) .wrapper {
-        background: transparent;
+        background: var(--eu-input-subtle-bg, transparent);
     }
 `;

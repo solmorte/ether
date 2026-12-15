@@ -7,6 +7,20 @@ import { styles } from './styles.js';
  * 
  * @tagname eu-card
  * @slot - Card content.
+ * @cssprop [--eu-card-host-width=var(--eu-card-width, 100%)] - Width of the custom element.
+ * @cssprop [--eu-card-container-border=1px solid var(--eu-card-border, var(--eu-separation))] - Card container border.
+ * @cssprop [--eu-card-container-width=100%] - Width of the card container.
+ * @cssprop [--eu-card-header-border-bottom=1px solid var(--eu-card-border, var(--eu-separation))] - Header bottom border.
+ * @cssprop [--eu-card-header-color=var(--eu-text-muted)] - Header text color.
+ * @cssprop [--eu-card-header-bg=transparent] - Header background color.
+ * @cssprop [--eu-card-header-text-transform=uppercase] - Header text transformation.
+ * @cssprop [--eu-card-header-font-size=0.8em] - Header text size.
+ * @cssprop [--eu-card-main-color=inherit] - Card body text color.
+ * @cssprop [--eu-card-main-bg=transparent] - Card body background color.
+ * @cssprop [--eu-card-border=var(--eu-separation)] - Card border color.
+ * @cssprop [--eu-card-width=100%] - Width of the card.
+ * @cssprop [--eu-card-padding=var(--eu-space-2) var(--eu-space-3)] - Header and body padding.
+ * @cssprop [--eu-card-radius=var(--eu-radius-sm)] - Card corner radius.
  */
 export class EtherCard extends LitElement {
     static properties = {

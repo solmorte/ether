@@ -17,6 +17,28 @@ const typeIcons = {
  * @tagname eu-loader
  * @slot icon - Slot to display an icon in the header.
  * @slot - Default slot for main callout content.
+ * @cssprop [--eu-callout-host-width=var(--eu-callout-width, 100%)] - Width of the custom element.
+ * @cssprop [--eu-callout-wrapper-width=100%] - Width of the callout wrapper.
+ * @cssprop [--eu-callout-accent-border=var(--eu-space-2) solid var(--eu-callout-border-color)] - Left accent border.
+ * @cssprop [--eu-callout-header-display=flex] - Header display mode.
+ * @cssprop [--eu-callout-header-align-items=center] - Header item alignment.
+ * @cssprop [--eu-callout-header-gap=var(--eu-space-2)] - Spacing between header items.
+ * @cssprop [--eu-callout-header-color=var(--eu-accent)] - Header text and icon color.
+ * @cssprop [--eu-callout-header-bg=transparent] - Header background color.
+ * @cssprop [--eu-callout-header-border-bottom=none] - Header bottom border.
+ * @cssprop [--eu-callout-main-color=inherit] - Callout body text color.
+ * @cssprop [--eu-callout-main-bg=transparent] - Callout body background color.
+ * @cssprop [--eu-callout-border=var(--eu-callout-border-thickness) solid var(--eu-callout-border-color)] - Callout wrapper border.
+ * @cssprop [--eu-callout-border-thickness=1px] - Callout border thickness.
+ * @cssprop [--eu-callout-border-color=var(--eu-accent)] - Callout border color.
+ * @cssprop [--eu-callout-padding=var(--eu-space-3)] - Callout header and body padding.
+ * @cssprop [--eu-callout-radius=var(--eu-radius-sm)] - Callout corner radius.
+ * @cssprop [--eu-callout-width=100%] - Width of the callout.
+ * @cssprop [--eu-callout-note-color=var(--eu-accent)] - Note callout accent color.
+ * @cssprop [--eu-callout-tip-color=var(--eu-tip)] - Tip callout accent color.
+ * @cssprop [--eu-callout-success-color=var(--eu-success)] - Success callout accent color.
+ * @cssprop [--eu-callout-warning-color=var(--eu-warning)] - Warning callout accent color.
+ * @cssprop [--eu-callout-danger-color=var(--eu-danger)] - Danger callout accent color.
  */
 export class EtherCallout extends LitElement {
     static properties = {

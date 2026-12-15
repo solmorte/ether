@@ -14,6 +14,28 @@ import { styles } from './styles.js';
  * @cssprop [--eu-cosw-border=var(--eu-separation)] - The border color for the main container and tablist divider.
  * @cssprop [--eu-cosw-tab-padding=var(--eu-space-3) var(--eu-space-4)] - The internal padding for individual tabs.
  * @cssprop [--eu-cosw-page-padding=var(--eu-space-3) var(--eu-space-4)] - The padding inside the main content pages container.
+ * @cssprop [--eu-cosw-host-width=100%] - Width of the custom element.
+ * @cssprop [--eu-cosw-radius=var(--eu-radius-sm)] - Border radius of the panel.
+ * @cssprop [--eu-cosw-bg=transparent] - Background color of the panel.
+ * @cssprop [--eu-cosw-container-border=1px solid var(--eu-cosw-border)] - Panel border.
+ * @cssprop [--eu-cosw-tablist-width=100%] - Width of the tab list.
+ * @cssprop [--eu-cosw-tablist-display=flex] - Display mode of the tab list.
+ * @cssprop [--eu-cosw-tablist-bg=transparent] - Tab list background color.
+ * @cssprop [--eu-cosw-tablist-border-bottom=1px solid var(--eu-cosw-border)] - Tab list bottom border.
+ * @cssprop [--eu-cosw-tab-color=inherit] - Tab text color.
+ * @cssprop [--eu-cosw-tab-bg=transparent] - Tab background color.
+ * @cssprop [--eu-cosw-tab-border=none] - Tab border.
+ * @cssprop [--eu-cosw-tab-border-bottom=1px solid transparent] - Tab bottom border.
+ * @cssprop [--eu-cosw-tab-position=relative] - Tab positioning mode.
+ * @cssprop [--eu-cosw-indicator-content=""] - Selected tab indicator content.
+ * @cssprop [--eu-cosw-indicator-display=block] - Selected tab indicator display mode.
+ * @cssprop [--eu-cosw-indicator-width=100%] - Selected tab indicator width.
+ * @cssprop [--eu-cosw-indicator-height=1px] - Selected tab indicator thickness.
+ * @cssprop [--eu-cosw-indicator-color=var(--eu-cosw-active-color)] - Selected tab indicator color.
+ * @cssprop [--eu-cosw-indicator-position=absolute] - Selected tab indicator positioning mode.
+ * @cssprop [--eu-cosw-indicator-top=100%] - Selected tab indicator top offset.
+ * @cssprop [--eu-cosw-indicator-left=0] - Selected tab indicator left offset.
+ * @cssprop [--eu-cosw-page-bg=transparent] - Page area background color.
  */
 export class EtherContentSwitcher extends LitElement {
     static properties = {

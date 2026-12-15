@@ -6,6 +6,27 @@ import { styles } from './styles.js';
  * An element used to display several different types of text-based input.
  * 
  * @tagname eu-input
+ * @cssprop [--eu-input-border=var(--eu-input-border-thickness) var(--eu-input-border-style) var(--eu-input-border-color)] - Input wrapper border shorthand.
+ * @cssprop [--eu-input-border-thickness=1px] - Input border width.
+ * @cssprop [--eu-input-border-style=solid] - Input border style.
+ * @cssprop [--eu-input-border-color=var(--eu-separation)] - Input border color.
+ * @cssprop [--eu-input-border-hover=var(--eu-separation)] - Input border color on hover.
+ * @cssprop [--eu-input-focus=var(--eu-accent)] - Input border color while focused.
+ * @cssprop [--eu-input-radius=var(--eu-radius-sm)] - Input wrapper corner radius.
+ * @cssprop [--eu-input-height=1.5em] - Component height.
+ * @cssprop [--eu-input-align=left] - Internal text alignment.
+ * @cssprop [--eu-input-display=block] - Display mode of the custom element.
+ * @cssprop [--eu-input-bg=transparent] - Input wrapper background color.
+ * @cssprop [--eu-input-transition=border-color 0.15s ease] - Input wrapper transition.
+ * @cssprop [--eu-input-wrapper-display=flex] - Input wrapper display mode.
+ * @cssprop [--eu-input-wrapper-height=100%] - Input wrapper height.
+ * @cssprop [--eu-input-field-bg=none] - Native input background.
+ * @cssprop [--eu-input-field-border=none] - Native input border.
+ * @cssprop [--eu-input-field-outline=none] - Native input outline.
+ * @cssprop [--eu-input-field-width=100%] - Native input width.
+ * @cssprop [--eu-input-slotted-button-flex=0] - Flex value for a slotted button.
+ * @cssprop [--eu-input-subtle-bg=transparent] - Wrapper background in subtle mode.
+ * @cssprop [--eu-input-subtle-border-color=transparent] - Wrapper border color in subtle mode.
  */
 export class EtherInput extends LitElement {
     static properties = {

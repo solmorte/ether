@@ -7,6 +7,17 @@ import { styles } from './styles.js';
  * 
  * @tagname eu-stepper
  * @fires {CustomEvent} eu-change - Fired when the stepper's value changes.
+ * @cssprop [--eu-stepper-width=fit-content] - Width of the custom element.
+ * @cssprop [--eu-stepper-gap=var(--eu-space-2)] - Spacing between the controls.
+ * @cssprop [--eu-stepper-btn-size=1.4em] - Height of the increment and decrement buttons.
+ * @cssprop [--eu-stepper-display=flex] - Display mode of the custom element.
+ * @cssprop [--eu-stepper-align-items=center] - Cross-axis alignment of the controls.
+ * @cssprop [--eu-stepper-input-flex=1 1 auto] - Flex value of the input.
+ * @cssprop [--eu-stepper-input-min-width=1em] - Minimum input width.
+ * @cssprop [--eu-stepper-input-align=center] - Text alignment of the input.
+ * @cssprop [--eu-stepper-button-flex=0 0 auto] - Flex value of the increment and decrement buttons.
+ * @cssprop [--eu-stepper-button-aspect-ratio=1/1] - Button aspect ratio.
+ * @cssprop [--eu-stepper-button-padding=0] - Button padding.
  */
 export class EtherStepper extends LitElement {
     static properties = {
