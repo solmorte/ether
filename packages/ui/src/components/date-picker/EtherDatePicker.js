@@ -18,10 +18,10 @@ import { styles } from './styles.js';
  * @cssprop [--eu-dapi-popup-left=0] - Popup left offset.
  * @cssprop [--eu-dapi-popup-z-index=auto] - Popup stacking order.
  * @cssprop [--eu-dapi-popup-border=1px solid var(--eu-dapi-border)] - Popup border.
- * @cssprop [--eu-dapi-popup-radius=0] - Popup corner radius.
- * @cssprop [--eu-dapi-popup-padding=0] - Popup padding.
- * @cssprop [--eu-dapi-popup-bg=transparent] - Popup background color.
- * @cssprop [--eu-dapi-popup-shadow=none] - Popup shadow.
+ * @cssprop [--eu-dapi-popup-radius=var(--eu-radius-sm)] - Popup corner radius.
+ * @cssprop [--eu-dapi-popup-padding=var(--eu-space-4)] - Popup padding.
+ * @cssprop [--eu-dapi-popup-bg=var(--eu-surface)] - Popup background color.
+ * @cssprop [--eu-dapi-popup-shadow=var(--eu-shadow-sm)] - Popup shadow.
  */
 export class EtherDatePicker extends LitElement {
     static properties = {

@@ -164,7 +164,9 @@ The `checked` attribute reflects the toggle state.
 
 ## Styling
 
-Load `@etherui/ui/styles.css` to use the component styles and default design tokens. Set component-specific `--eu-*` custom properties on the element; they are inherited by the component's internal elements, so most styling does not require `::part`. Component property names and defaults are listed in each component's CSS documentation in `packages/ui/src/components/`.
+Load `@etherui/ui/styles.css` to use the component styles and default design tokens. The token folder contains raw design primitives; each component defines its own `--eu-*` defaults using those primitives, so the component API stays local while the visual language remains shared.
+
+Set component-specific custom properties on the element; they are inherited by the component's internal elements, so most styling does not require `::part`. Component property names and defaults are listed in each component's CSS documentation in `packages/ui/src/components/`.
 
 For example, card and callout headers can be styled independently, including their bottom borders:
 
@@ -189,8 +191,9 @@ Shared defaults from the component base styles can also be overridden:
 - `--eu-hidden-display` controls the display value for hidden components (`none`).
 - `--eu-disabled-opacity`, `--eu-disabled-pointer-events`, and `--eu-disabled-cursor` control the disabled appearance and interaction defaults.
 - `--eu-focus-outline`, `--eu-focus-outline-offset`, and `--eu-focus-outline-hidden` control shared focus outlines.
+- `--eu-focus-ring` controls the shared focus color and defaults to `--eu-accent`.
 
-Global design tokens can still be overridden on `:root`.
+Raw design primitives can still be overridden on `:root`, including `--eu-font-family`, `--eu-line-height`, `--eu-size-sm`, `--eu-size-md`, `--eu-size-lg`, `--eu-radius-sm`, `--eu-space-4`, `--eu-accent`, and `--eu-shadow-sm`.
 
 ## Development
 

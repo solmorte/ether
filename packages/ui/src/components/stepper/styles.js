@@ -9,7 +9,7 @@ export const styles = css`
 
         --_width: var(--eu-stepper-width, fit-content);
         --_gap: var(--eu-stepper-gap, var(--eu-space-2));
-        --_btn-size: var(--eu-stepper-btn-size, 1.4em);
+        --_btn-size: var(--eu-stepper-btn-size, var(--eu-size-sm));
     }
 
     eu-input {

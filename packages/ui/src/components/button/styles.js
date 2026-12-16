@@ -17,7 +17,7 @@ export const styles = css`
         --_radius: var(--eu-btn-radius, var(--eu-radius-sm));
         --_padding: var(--eu-btn-padding, 0 var(--eu-space-4));
         --_width: var(--eu-btn-width, fit-content);
-        --_height: var(--eu-btn-height, 2.4em);
+        --_height: var(--eu-btn-height, var(--eu-size-md));
         --_transition-length: var(--eu-btn-transition-length, var(--eu-transition));
     }
 

@@ -17,7 +17,7 @@ import { styles } from './styles.js';
  * @cssprop [--eu-btn-radius=var(--eu-radius-sm)] - Corner border radius of the button.
  * @cssprop [--eu-btn-padding=0 var(--eu-space-4)] - Internal padding around the button content.
  * @cssprop [--eu-btn-width=fit-content] - Width of the button.
- * @cssprop [--eu-btn-height=2.4em] - Height of the button.
+ * @cssprop [--eu-btn-height=var(--eu-size-md)] - Height of the button.
  * @cssprop [--eu-btn-transition-length=var(--eu-transition)] - Duration of the hover background transition.
  * @cssprop [--eu-btn-host-display=flex] - Display mode of the custom element.
  * @cssprop [--eu-btn-display=flex] - Display mode of the internal button.

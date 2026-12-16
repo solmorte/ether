@@ -4,6 +4,8 @@ export const base = css`
     :host {
         box-sizing: var(--eu-box-sizing, border-box);
         color: var(--eu-host-color, var(--eu-text, inherit));
+        font-family: var(--eu-font-family, inherit);
+        line-height: var(--eu-line-height, inherit);
         -webkit-font-smoothing: var(--eu-font-smoothing, antialiased);
     }
 
@@ -20,8 +22,8 @@ export const base = css`
     }
 
     :focus-visible {
-        outline: var(--eu-focus-outline, 1px solid var(--eu-focus-ring));
-        outline-offset: var(--eu-focus-outline-offset, 3px);
+        outline: var(--eu-focus-outline, 2px solid var(--eu-focus-ring, var(--eu-accent)));
+        outline-offset: var(--eu-focus-outline-offset, 2px);
     }
 
     :focus:not(:focus-visible) {

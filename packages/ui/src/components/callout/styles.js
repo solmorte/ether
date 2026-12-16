@@ -9,7 +9,7 @@ export const styles = css`
         --_border-thickness: var(--eu-callout-border-thickness, 1px);
         --_border-color: var(--eu-callout-border-color, var(--_color));
         --_radius: var(--eu-callout-radius, var(--eu-radius-sm));
-        --_padding: var(--eu-callout-padding, var(--eu-space-3));
+        --_padding: var(--eu-callout-padding, var(--eu-space-4));
         --_width: var(--eu-callout-width, 100%);
     }
 

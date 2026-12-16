@@ -10,7 +10,7 @@ export const styles = css`
         --_borders: var(--eu-cosw-border, var(--eu-separation));
         --_radius: var(--eu-cosw-radius, var(--eu-radius-sm));
         --_tab-padding: var(--eu-cosw-tab-padding, var(--eu-space-3) var(--eu-space-4));
-        --_pages-padding: var(--eu-cosw-page-padding, var(--eu-space-3) var(--eu-space-4));
+        --_pages-padding: var(--eu-cosw-page-padding, var(--eu-space-4));
     }
 
     section {

@@ -13,12 +13,12 @@ import { styles } from './styles.js';
  * @cssprop [--eu-input-border-hover=var(--eu-separation)] - Input border color on hover.
  * @cssprop [--eu-input-focus=var(--eu-accent)] - Input border color while focused.
  * @cssprop [--eu-input-radius=var(--eu-radius-sm)] - Input wrapper corner radius.
- * @cssprop [--eu-input-height=2.4em] - Component height.
+ * @cssprop [--eu-input-height=var(--eu-size-md)] - Component height.
  * @cssprop [--eu-input-align=left] - Internal text alignment.
  * @cssprop [--eu-input-padding=0 var(--eu-space-4)] - Padding of the internal input element.
  * @cssprop [--eu-input-display=block] - Display mode of the custom element.
  * @cssprop [--eu-input-bg=transparent] - Input wrapper background color.
- * @cssprop [--eu-input-transition=border-color 0.15s ease] - Input wrapper transition.
+ * @cssprop [--eu-input-transition=border-color var(--eu-transition) ease] - Input wrapper transition.
  * @cssprop [--eu-input-wrapper-display=flex] - Input wrapper display mode.
  * @cssprop [--eu-input-wrapper-height=100%] - Input wrapper height.
  * @cssprop [--eu-input-field-bg=none] - Native input background.

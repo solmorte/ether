@@ -17,7 +17,7 @@ export const styles = css`
         --_border-thickness: var(--eu-segctrl-border-thickness, 1px);
         --_border-style: var(--eu-segctrl-border-style, solid);
         --_border-color: var(--eu-segctrl-border-color, var(--eu-separation));
-        --_radius: var(--eu-segctrl-radius, var(--eu-radius-md));
+        --_radius: var(--eu-segctrl-radius, var(--eu-radius-sm));
         --_padding-ext: var(--eu-segctrl-padding-ext, var(--eu-space-2));
         --_padding-int: var(--eu-segctrl-padding-int, var(--eu-space-2) var(--eu-space-3));
         --_gap: var(--eu-segctrl-gap, var(--eu-space-1));

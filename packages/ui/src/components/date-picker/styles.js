@@ -17,9 +17,9 @@ export const styles = css`
         left: var(--eu-dapi-popup-left, 0);
         z-index: var(--eu-dapi-popup-z-index, auto);
         border: var(--eu-dapi-popup-border, 1px solid var(--_border));
-        border-radius: var(--eu-dapi-popup-radius, 0);
-        padding: var(--eu-dapi-popup-padding, 0);
-        background: var(--eu-dapi-popup-bg, transparent);
-        box-shadow: var(--eu-dapi-popup-shadow, none);
+        border-radius: var(--eu-dapi-popup-radius, var(--eu-radius-sm));
+        padding: var(--eu-dapi-popup-padding, var(--eu-space-4));
+        background: var(--eu-dapi-popup-bg, var(--eu-surface));
+        box-shadow: var(--eu-dapi-popup-shadow, var(--eu-shadow-sm));
     }
 `;

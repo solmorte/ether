@@ -7,13 +7,15 @@ body {
     padding: 0;
     width: 100%;
     background-color: var(--eu-bg);
+    font-family: var(--eu-font-family, sans-serif);
+    line-height: var(--eu-line-height, 1.5);
 }
 
 :not(:defined) {appearance: none}
 
 :focus-visible {
-    outline: 1px solid var(--eu-focus-ring);
-    outline-offset: 3px;
+    outline: var(--eu-focus-outline, 2px solid var(--eu-focus-ring, var(--eu-accent)));
+    outline-offset: var(--eu-focus-outline-offset, 2px);
 }
 
 :focus:not(:focus-visible) {

@@ -11,7 +11,7 @@ export const styles = css`
         --_border-hover: var(--eu-input-border-hover, var(--eu-separation));
         --_focus: var(--eu-input-focus, var(--eu-accent));
         --_radius: var(--eu-input-radius, var(--eu-radius-sm));
-        --_height: var(--eu-input-height, 2.4em);
+        --_height: var(--eu-input-height, var(--eu-size-md));
         --_text-align: var(--eu-input-align, left);
         --_input-padding: var(--eu-input-padding, 0 var(--eu-space-4));
     }
@@ -26,7 +26,7 @@ export const styles = css`
         border: var(--_border);
         border-radius: var(--_radius);
         background: var(--eu-input-bg, transparent);
-        transition: var(--eu-input-transition, border-color 0.15s ease);
+        transition: var(--eu-input-transition, border-color var(--eu-transition) ease);
         display: var(--eu-input-wrapper-display, flex);
         height: var(--eu-input-wrapper-height, 100%);
 

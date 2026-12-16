@@ -1,4 +1,6 @@
 :root {
+    --eu-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --eu-line-height: 1.5;
     --eu-transition: 0.2s;
-    --eu-focus-ring: #ff0000;
+    --eu-shadow-sm: 0 0.25rem 0.75rem color-mix(in srgb, var(--eu-text) 16%, transparent);
 }

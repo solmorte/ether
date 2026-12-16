@@ -9,7 +9,7 @@ import { styles } from './styles.js';
  * @fires {CustomEvent} eu-change - Fired when the stepper's value changes.
  * @cssprop [--eu-stepper-width=fit-content] - Width of the custom element.
  * @cssprop [--eu-stepper-gap=var(--eu-space-2)] - Spacing between the controls.
- * @cssprop [--eu-stepper-btn-size=1.4em] - Height of the increment and decrement buttons.
+ * @cssprop [--eu-stepper-btn-size=var(--eu-size-sm)] - Height of the increment and decrement buttons.
  * @cssprop [--eu-stepper-display=flex] - Display mode of the custom element.
  * @cssprop [--eu-stepper-align-items=center] - Cross-axis alignment of the controls.
  * @cssprop [--eu-stepper-input-flex=1 1 auto] - Flex value of the input.
