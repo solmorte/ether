@@ -4,6 +4,7 @@ export const styles = css`
     :host {
         display: var(--eu-btn-host-display, flex);
         width: var(--_width);
+        height: var(--_height);
 
         --_bg-base: var(--eu-btn-bg, var(--eu-primary));
         --_bg-hover: var(--eu-btn-hover-bg, color-mix(in oklch, var(--_bg-base) 85%, var(--_color)));
@@ -14,8 +15,9 @@ export const styles = css`
         --_border-thickness: var(--eu-btn-border-thickness, 1px);
         --_border-style: var(--eu-btn-border-style, solid);
         --_radius: var(--eu-btn-radius, var(--eu-radius-sm));
-        --_padding: var(--eu-btn-padding, var(--eu-space-3) var(--eu-space-4));
+        --_padding: var(--eu-btn-padding, 0 var(--eu-space-4));
         --_width: var(--eu-btn-width, fit-content);
+        --_height: var(--eu-btn-height, 2.4em);
         --_transition-length: var(--eu-btn-transition-length, var(--eu-transition));
     }
 

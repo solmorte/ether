@@ -15,8 +15,8 @@ import { styles } from './styles.js';
  * @cssprop [--eu-card-header-bg=transparent] - Header background color.
  * @cssprop [--eu-card-header-text-transform=uppercase] - Header text transformation.
  * @cssprop [--eu-card-header-font-size=0.8em] - Header text size.
- * @cssprop [--eu-card-main-color=inherit] - Card body text color.
- * @cssprop [--eu-card-main-bg=transparent] - Card body background color.
+ * @cssprop [--eu-card-color=inherit] - Card body text color.
+ * @cssprop [--eu-card-bg=transparent] - Card body background color.
  * @cssprop [--eu-card-border=var(--eu-separation)] - Card border color.
  * @cssprop [--eu-card-width=100%] - Width of the card.
  * @cssprop [--eu-card-padding=var(--eu-space-2) var(--eu-space-3)] - Header and body padding.

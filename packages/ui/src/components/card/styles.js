@@ -13,7 +13,10 @@ export const styles = css`
     section {
         border: var(--eu-card-container-border, 1px solid var(--_border));
         border-radius: var(--_radius);
+        background: var(--eu-card-bg, transparent);
+        color: var(--eu-card-color, inherit);
         width: var(--eu-card-container-width, 100%);
+        overflow: hidden;
 
         header {
             padding: var(--_padding);
@@ -26,8 +29,6 @@ export const styles = css`
 
         main {
             padding: var(--_padding);
-            color: var(--eu-card-main-color, inherit);
-            background: var(--eu-card-main-bg, transparent);
         }
     }
 `;

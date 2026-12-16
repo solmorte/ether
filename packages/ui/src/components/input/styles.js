@@ -11,8 +11,9 @@ export const styles = css`
         --_border-hover: var(--eu-input-border-hover, var(--eu-separation));
         --_focus: var(--eu-input-focus, var(--eu-accent));
         --_radius: var(--eu-input-radius, var(--eu-radius-sm));
-        --_height: var(--eu-input-height, 1.5em);
+        --_height: var(--eu-input-height, 2.4em);
         --_text-align: var(--eu-input-align, left);
+        --_input-padding: var(--eu-input-padding, 0 var(--eu-space-4));
     }
 
     :host([subtle]) {
@@ -35,6 +36,7 @@ export const styles = css`
             outline: var(--eu-input-field-outline, none);
             width: var(--eu-input-field-width, 100%);
             text-align: var(--_text-align);
+            padding: var(--_input-padding);
         }
 
         &:hover {
