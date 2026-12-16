@@ -27,6 +27,7 @@
                 align-items: center;
                 padding: var(--eu-space-3) var(--eu-space-6);
                 border-bottom: 1px solid var(--eu-separation);
+                background: var(--eu-bg);
             }
             #demo {
                 max-width: 1200px;
@@ -201,7 +202,10 @@
             for (const spec of SPECS) {
                 const card = document.createElement('eu-card');
                 card.className = 'spec-card';
-                if (spec.fullWidth) card.style.columnSpan = 'all';
+                if (spec.fullWidth) {
+                    card.style.columnSpan = 'all';
+                    card.style.marginTop = 'var(--eu-space-6)';
+                }
 
                 // turn modifiers array into checkboxes
                 const modsHTML = (spec.modifiers || []).map(m => `<label><input type="checkbox" data-mod="${m}"> ${m}</label>`).join('');
