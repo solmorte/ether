@@ -37,8 +37,8 @@ function getIconStylesheet() {
  * 
  * @tagname eu-icon
  * @slot - Name of the icon.
- * @cssprop [--eu-icon-color=var(--eu-host-color, var(--eu-text, inherit))] - Icon color.
- * @cssprop [--eu-icon-size=inherit] - Icon font size.
+ * @cssprop [--eu-icon-color=inherit] - Icon color.
+ * @cssprop [--eu-icon-size=1.2em] - Icon font size.
  */
 export class EtherIcon extends LitElement {
     static properties = {
@@ -52,15 +52,10 @@ export class EtherIcon extends LitElement {
         this._name = '';
     }
 
-    // disable shadow dom so user just has to link icons in head
-    createRenderRoot() {
-        return this;
-    }
-
     // get inner text before lit overwrites children
     connectedCallback() {
         super.connectedCallback();
-        const root = this.getRootNode();
+        const root = this.renderRoot;
         if (root instanceof ShadowRoot) {
             const iconSheet = getIconStylesheet();
             if (iconSheet && !root.adoptedStyleSheets.includes(iconSheet)) {
@@ -75,7 +70,10 @@ export class EtherIcon extends LitElement {
 
     render() {
         return html`
-            <i class=${this._name ? `ei ei-${this._name}` : ''} aria-hidden="true"></i>
+            <i
+                class=${this._name ? `ei ei-${this._name}` : ''}
+                aria-hidden="true"
+            ></i>
         `;
     }
 }
