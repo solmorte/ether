@@ -10,7 +10,7 @@ export const styles = css`
         flex-shrink: 0;
         border-radius: var(--eu-radius-full);
 
-        --_border-color: var(--eu-toggle-border-color, var(--eu-separation));
+        --_border-color: var(--eu-toggle-border-color, var(--eu-text-muted));
         --_border-thickness: 1px;
         --_padding: var(--eu-toggle-padding, var(--eu-space-1));
 

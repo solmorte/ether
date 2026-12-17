@@ -47,6 +47,7 @@
                 justify-content: space-between;
                 align-items: baseline;
                 padding: var(--eu-space-3) var(--eu-space-4);
+                text-transform: uppercase;
             }
             .spec-header code {
                 font-size: var(--eu-text-sm);
@@ -61,6 +62,37 @@
             eu-button:not([icon]) {
                 width: 100%;
             }
+            .color-groups {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: var(--eu-space-5);
+            }
+            .color-group h3 {
+                margin: 0 0 var(--eu-space-2);
+                font-size: var(--eu-text-sm);
+            }
+            .color-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+                gap: var(--eu-space-2);
+            }
+            .color-token {
+                display: flex;
+                min-width: 0;
+                align-items: center;
+                gap: var(--eu-space-2);
+            }
+            .cs {
+                display: inline-block;
+                flex: 0 0 2rem;
+                width: 2rem;
+                height: 2rem;
+                border: 1px solid var(--eu-separation);
+                border-radius: var(--eu-radius-sm);
+            }
+            .color-token code {
+                font-size: var(--eu-text-sm);
+            }
         </style>
     </head>
     <body>
@@ -73,7 +105,68 @@
             </eu-segmented-control>
         </header>
         
-        <main id="demo"></main>
+        <main id="demo">
+            <eu-card class="spec-card" style="column-span: all">
+                <div slot="header" class="spec-header">
+                    Color Tokens
+                </div>
+                <div class="color-groups">
+                    <section class="color-group">
+                        <h3>Neutrals</h3>
+                        <div class="color-list">
+                            <div class="color-token"><i class="cs" data-color="var(--eu-white)" aria-hidden="true"></i><code>--eu-white</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-black)" aria-hidden="true"></i><code>--eu-black</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-25)" aria-hidden="true"></i><code>--eu-gray-25</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-50)" aria-hidden="true"></i><code>--eu-gray-50</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-100)" aria-hidden="true"></i><code>--eu-gray-100</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-200)" aria-hidden="true"></i><code>--eu-gray-200</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-300)" aria-hidden="true"></i><code>--eu-gray-300</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-600)" aria-hidden="true"></i><code>--eu-gray-600</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-700)" aria-hidden="true"></i><code>--eu-gray-700</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-800)" aria-hidden="true"></i><code>--eu-gray-800</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-900)" aria-hidden="true"></i><code>--eu-gray-900</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-gray-950)" aria-hidden="true"></i><code>--eu-gray-950</code></div>
+                        </div>
+                    </section>
+                    <section class="color-group">
+                        <h3>Colored</h3>
+                        <div class="color-list">
+                            <div class="color-token"><i class="cs" data-color="var(--eu-blue-300)" aria-hidden="true"></i><code>--eu-blue-300</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-blue-400)" aria-hidden="true"></i><code>--eu-blue-400</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-blue-600)" aria-hidden="true"></i><code>--eu-blue-600</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-blue-900)" aria-hidden="true"></i><code>--eu-blue-900</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-green-400)" aria-hidden="true"></i><code>--eu-green-400</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-green-700)" aria-hidden="true"></i><code>--eu-green-700</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-red-400)" aria-hidden="true"></i><code>--eu-red-400</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-red-700)" aria-hidden="true"></i><code>--eu-red-700</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-amber-400)" aria-hidden="true"></i><code>--eu-amber-400</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-amber-700)" aria-hidden="true"></i><code>--eu-amber-700</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-purple-400)" aria-hidden="true"></i><code>--eu-purple-400</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-purple-700)" aria-hidden="true"></i><code>--eu-purple-700</code></div>
+                        </div>
+                    </section>
+                    <section class="color-group">
+                        <h3>Semantic (Theme-Dependent)</h3>
+                        <div class="color-list">
+                            <div class="color-token"><i class="cs" data-color="var(--eu-bg)" aria-hidden="true"></i><code>--eu-bg</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-surface)" aria-hidden="true"></i><code>--eu-surface</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-text)" aria-hidden="true"></i><code>--eu-text</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-text-muted)" aria-hidden="true"></i><code>--eu-text-muted</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-separation)" aria-hidden="true"></i><code>--eu-separation</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-primary)" aria-hidden="true"></i><code>--eu-primary</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-secondary)" aria-hidden="true"></i><code>--eu-secondary</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-accent)" aria-hidden="true"></i><code>--eu-accent</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-hover-dir)" aria-hidden="true"></i><code>--eu-hover-dir</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-success)" aria-hidden="true"></i><code>--eu-success</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-danger)" aria-hidden="true"></i><code>--eu-danger</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-warning)" aria-hidden="true"></i><code>--eu-warning</code></div>
+                            <div class="color-token"><i class="cs" data-color="var(--eu-tip)" aria-hidden="true"></i><code>--eu-tip</code></div>
+                        </div>
+                    </section>
+                </div>
+            </eu-card>
+            <!--js-->
+        </main>
 
         
         <script type="module">
@@ -198,6 +291,10 @@
             }
 
             const root = document.getElementById("demo");
+
+            document.querySelectorAll('.cs[data-color]').forEach((swatch) => {
+                swatch.style.backgroundColor = swatch.dataset.color;
+            });
 
             for (const spec of SPECS) {
                 const card = document.createElement('eu-card');
