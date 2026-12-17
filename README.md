@@ -74,20 +74,26 @@ Global Ether variables for spacing, colors, and timing.
 
 | Token | Default |
 |---|---|
-| Colors ||
-| `--eu-bg` | `light-dark(#f0f6fa, #050b0f)` |
-| `--eu-surface` | `color-mix(in oklch, var(--eu-bg) 80%, var(--eu-text))` |
-| `--eu-text` | `light-dark(#080d12, #edf2f7)` |
-| `--eu-text-muted` | `color-mix(in oklch, var(--eu-text) 60%, transparent)` |
-| `--eu-separation` | `light-dark(#bbbbbb, #333333)` |
-| `--eu-primary` | `light-dark(#16486f, #90c3e9)` |
-| `--eu-secondary` | `light-dark(#74bbf1, #0e558b)` |
-| `--eu-accent` | `light-dark(#0588e6, #199cfa)` |
-| `--eu-hover-dir` | `light-dark(#000000, #ffffff)` |
-| `--eu-success` | `light-dark(#4ec157, #327631)` |
-| `--eu-danger` | `light-dark(#ec5e5e, #bf3b3b)` |
-| `--eu-warning` | `light-dark(#d5ac44, #956e09)` |
-| `--eu-tip` | `light-dark(#c879ef, #8c1eae)` |
+| Named colors ||
+| `--eu-gray-[25, 50, 100, 200, 300, 600, 700, 800, 900, 950]` | `#f8fafc`, `#f1f5f9`, `#e7edf4`, `#d1dbe6`, `#aab8c7`, `#536274`, `#334155`, `#1c2736`, `#111c2c`, `#0a111c` |
+| `--eu-blue-[300, 400, 600, 900]` | `#8dbcf5`, `#5794e8`, `#266fe0`, `#1b3d78` |
+| `--eu-green-[400, 700]`, `--eu-red-[400, 700]` | `#59d19b`, `#147a51`; `#ff8c94`, `#bd3642` |
+| `--eu-amber-[400, 700]`, `--eu-purple-[400, 700]` | `#ffd36f`, `#805500`; `#c3a6ff`, `#6945b8` |
+| `--eu-white`, `--eu-black` | `#ffffff`, `#000000` |
+| Semantic colors ||
+| `--eu-bg` | `light-dark(var(--eu-gray-25), var(--eu-gray-950))` |
+| `--eu-surface` | `light-dark(var(--eu-gray-50), var(--eu-gray-800))` |
+| `--eu-text` | `light-dark(var(--eu-gray-900), var(--eu-gray-25))` |
+| `--eu-text-muted` | `light-dark(var(--eu-gray-600), var(--eu-gray-300))` |
+| `--eu-separation` | `light-dark(var(--eu-gray-200), var(--eu-gray-700))` |
+| `--eu-primary` | `light-dark(var(--eu-blue-900), var(--eu-blue-300))` |
+| `--eu-secondary` | `light-dark(var(--eu-blue-600), var(--eu-blue-400))` |
+| `--eu-accent` | `light-dark(var(--eu-blue-600), var(--eu-blue-300))` |
+| `--eu-hover-dir` | `light-dark(var(--eu-black), var(--eu-white))` |
+| `--eu-success` | `light-dark(var(--eu-green-700), var(--eu-green-400))` |
+| `--eu-danger` | `light-dark(var(--eu-red-700), var(--eu-red-400))` |
+| `--eu-warning` | `light-dark(var(--eu-amber-700), var(--eu-amber-400))` |
+| `--eu-tip` | `light-dark(var(--eu-purple-700), var(--eu-purple-400))` |
 | Scale & Sizing ||
 | `--eu-space-[0-8]` | `[0, 0.125, 0.25, 0.5, 0.75, 1, 1.5, 2, 4]rem` |
 | `--eu-size-[sm, md, lg]` | `[1.75, 2.25, 2.75]rem` |
@@ -95,7 +101,9 @@ Global Ether variables for spacing, colors, and timing.
 | `--eu-text-[tiny, sm, md, normal, lg]` | `[0.5, 0.75, 0.9, 1, 1.2]rem` |
 | Utility ||
 | `--eu-transition` | `0.2s` |
-| `--eu-focus-ring` | `#ff0000` |
+| `--eu-focus-ring` | `var(--eu-accent)` |
+
+Semantic color tokens switch with the active color scheme. Browsers without `light-dark()` use light defaults plus system and explicit `data-theme="dark"` fallbacks.
 
 # Development
 
