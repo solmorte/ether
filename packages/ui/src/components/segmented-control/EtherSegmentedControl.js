@@ -7,38 +7,16 @@ import { styles } from './styles.js';
  * 
  * @tagname eu-segmented-control
  * 
- * @cssprop [--eu-segctrl-bg=transparent] - Background color of the segmented control container.
- * @cssprop [--eu-segctrl-color=var(--eu-text)] - Text color of unselected options and background color of the active indicator.
- * @cssprop [--eu-segctrl-color-active=var(--eu-bg)] - Text color of the currently selected option.
- * @cssprop [--eu-segctrl-border=1px solid var(--eu-separation)] - Shorthand border for the container.
- * @cssprop [--eu-segctrl-border-thickness=1px] - Border width of the container.
- * @cssprop [--eu-segctrl-border-style=solid] - Border style of the container.
- * @cssprop [--eu-segctrl-border-color=var(--eu-separation)] - Border color of the container.
- * @cssprop [--eu-segctrl-radius=var(--eu-radius-sm)] - Border radius for the container, options, and active indicator.
- * @cssprop [--eu-segctrl-padding-ext=var(--eu-space-2)] - Outer padding between the container border and the options.
- * @cssprop [--eu-segctrl-padding-int=var(--eu-space-2) var(--eu-space-3)] - Inner padding applied to each slotted button.
- * @cssprop [--eu-segctrl-gap=var(--eu-space-1)] - Spacing between individual options.
- * @cssprop [--eu-segctrl-display=flex] - Display mode of the custom element.
- * @cssprop [--eu-segctrl-width=fit-content] - Width of the custom element.
- * @cssprop [--eu-segctrl-track-display=flex] - Track display mode.
- * @cssprop [--eu-segctrl-option-position=relative] - Positioning mode of each option.
- * @cssprop [--eu-segctrl-option-z-index=1] - Stacking order of each option.
- * @cssprop [--eu-segctrl-option-border=none] - Border of each option.
- * @cssprop [--eu-segctrl-option-bg=transparent] - Background of each option.
- * @cssprop [--eu-segctrl-option-cursor=pointer] - Cursor shown over each option.
- * @cssprop [--eu-segctrl-option-transition=background-color var(--eu-transition) ease, color var(--eu-transition) ease] - Option transitions.
- * @cssprop [--eu-segctrl-option-hover-bg=color-mix(in oklch, var(--eu-segctrl-bg) 85%, var(--eu-segctrl-color))] - Unselected option hover background.
- * @cssprop [--eu-segctrl-position=relative] - Positioning mode of the custom element.
- * @cssprop [--eu-segctrl-track-position=relative] - Track positioning mode.
- * @cssprop [--eu-segctrl-indicator-position=absolute] - Active indicator positioning mode.
- * @cssprop [--eu-segctrl-indicator-z-index=0] - Active indicator stacking order.
- * @cssprop [--eu-segctrl-indicator-top=var(--eu-segctrl-padding-ext)] - Active indicator top offset.
- * @cssprop [--eu-segctrl-indicator-bottom=var(--eu-segctrl-padding-ext)] - Active indicator bottom offset.
- * @cssprop [--eu-segctrl-indicator-left=0] - Active indicator left offset.
- * @cssprop [--eu-segctrl-indicator-bg=var(--eu-segctrl-color)] - Active indicator background.
- * @cssprop [--eu-segctrl-indicator-pointer-events=none] - Active indicator pointer event behavior.
- * @cssprop [--eu-segctrl-indicator-transition=transform var(--eu-transition) ease, width var(--eu-transition) ease] - Active indicator transitions.
- * @cssprop [--eu-segctrl-primary-indicator-bg=var(--eu-primary)] - Active indicator background for primary type.
+ * @cssprop [--eu-segctrl-bg] - Control background color.
+ * @cssprop [--eu-segctrl-color] - Text and indicator color.
+ * @cssprop [--eu-segctrl-active-color] - Selected option text color.
+ * @cssprop [--eu-segctrl-border-color] - Control border color.
+ * @cssprop [--eu-segctrl-padding] - Padding around the options.
+ * @cssprop [--eu-segctrl-margin] - Control margin.
+ * @cssprop [--eu-segctrl-font-size] - Option text size.
+ * @cssprop [--eu-segctrl-indicator-color] - Active indicator color.
+ * @csspart track - The option track.
+ * @csspart indicator - The active option indicator.
  * @slot - Buttons/options.
  * @fires {CustomEvent<{ value: string, index: number, button: HTMLButtonElement }>} eu-change - Fired when the selected option changes.
  */
@@ -244,8 +222,8 @@ export class EtherSegmentedControl extends LitElement {
 
     render() {
         return html`
-            <div class="track" role="radiogroup" @keydown=${this._handleKeyDown}>
-                <div class="indicator"></div>
+            <div part="track" class="track" role="radiogroup" @keydown=${this._handleKeyDown}>
+                <div part="indicator" class="indicator"></div>
                 <slot @slotchange=${this._handleSlotChange}></slot>
             </div>
         `;

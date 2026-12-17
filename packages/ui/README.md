@@ -54,6 +54,20 @@ Attributes:
 
 Button contents use the default slot and may include rich content, not just plain text.
 
+The button exposes a small set of custom properties for common styling and a `control` part for other adjustments:
+
+```css
+eu-button {
+  --eu-btn-bg: rebeccapurple;
+  --eu-btn-color: white;
+  --eu-btn-padding: 0.75rem 1.25rem;
+}
+
+eu-button::part(control) {
+  text-transform: uppercase;
+}
+```
+
 ### `<eu-callout>`
 
 ```html
@@ -164,24 +178,38 @@ The `checked` attribute reflects the toggle state.
 
 ## Styling
 
-Load `@etherui/ui/styles.css` to use the component styles and default design tokens. The token folder contains raw design primitives; each component defines its own `--eu-*` defaults using those primitives, so the component API stays local while the visual language remains shared.
+Load `@etherui/ui/styles.css` to use the component styles and default design tokens. Each component exposes a small set of custom properties for common choices such as colors, padding, and text size. For one-off styling, use its `::part` hooks rather than requiring a new custom property for every CSS declaration. The supported properties and parts are listed in each component's CSS documentation in `packages/ui/src/components/`.
 
-Set component-specific custom properties on the element; they are inherited by the component's internal elements, so most styling does not require `::part`. Component property names and defaults are listed in each component's CSS documentation in `packages/ui/src/components/`.
-
-For example, card and callout headers can be styled independently, including their bottom borders:
+For example, use a custom property for a common theme choice and a part for a one-off header adjustment:
 
 ```css
 eu-card {
-  --eu-card-header-bg: var(--eu-secondary);
-  --eu-card-header-color: var(--eu-bg);
-  --eu-card-header-border-bottom: 2px solid var(--eu-accent);
+  --eu-card-bg: var(--eu-surface);
+  --eu-card-padding: var(--eu-space-5);
 }
 
-eu-callout {
-  --eu-callout-header-bg: color-mix(in oklch, var(--eu-accent) 10%, transparent);
-  --eu-callout-header-border-bottom: 1px solid var(--eu-accent);
+eu-card::part(header) {
+  color: var(--eu-accent);
+  border-bottom: 2px solid var(--eu-accent);
 }
 ```
+
+Available parts:
+
+| Component | Parts |
+| --- | --- |
+| `eu-button` | `control` |
+| `eu-callout` | `wrapper`, `header`, `content` |
+| `eu-card` | `container`, `header`, `content` |
+| `eu-content-switcher` | `container`, `tablist`, `tab`, `tab-control`, `content` |
+| `eu-date-picker` | `trigger`, `popup`, `header`, `content` |
+| `eu-divider` | `wrapper`, `base` (legacy), `line`, `label` |
+| `eu-icon` | `icon` |
+| `eu-input` | `wrapper`, `control`, `error` |
+| `eu-loader` | `spinner`, `path` |
+| `eu-segmented-control` | `track`, `indicator` |
+| `eu-stepper` | `decrement`, `decrement-control`, `input`, `input-control`, `increment`, `increment-control` |
+| `eu-toggle` | `control` |
 
 Shared defaults from the component base styles can also be overridden:
 

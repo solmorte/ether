@@ -39,6 +39,8 @@ function getIconStylesheet() {
  * @slot - Name of the icon.
  * @cssprop [--eu-icon-color=inherit] - Icon color.
  * @cssprop [--eu-icon-size=1.2em] - Icon font size.
+ * @cssprop [--eu-icon-margin=0] - Icon margin.
+ * @csspart icon - The icon glyph.
  */
 export class EtherIcon extends LitElement {
     static properties = {
@@ -71,6 +73,7 @@ export class EtherIcon extends LitElement {
     render() {
         return html`
             <i
+                part="icon"
                 class=${this._name ? `ei ei-${this._name}` : ''}
                 aria-hidden="true"
             ></i>
