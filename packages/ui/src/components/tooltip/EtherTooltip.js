@@ -6,8 +6,16 @@ import { styles } from './styles.js';
  * Global singleton tooltip component.
  * Place `<eu-tooltip></eu-tooltip> once at the root of your `<body>`.
  * 
- * @tagname eu-tooltip
+ * Elements can then use attributes to specify their tooltip's content:
+ * - `tooltip` for plain-text tooltips
+ * - `tooltip-template` for rich tooltips. Should be the ID of an html `<template>`.
  * 
+ * Non-Ether HTML elements should prefix these attributes with `data-`, but work the same.
+ * 
+ * @tagname eu-tooltip
+ * @cssprop [--eu-tt-bg=var(--eu-surface)] - The background color of all tooltips.
+ * @cssprop [-eu-tt-border=1px solid var(--eu-separation)] - The border of all tooltips.
+ * @cssprop [--eu-tt-text-color=var(--eu-text)] - The text color of all tooltips.
  */
 export class EtherTooltip extends LitElement {
     static properties = {

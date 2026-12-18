@@ -7,19 +7,19 @@ export const styles = css`
         left: 0;
         z-index: 9999;
         pointer-events: none;
-        background: var(--eu-bg);
-        color: var(--text);
+        background: var(--eu-tt-bg, var(--eu-surface));
+        color: var(--eu-tt-text-color, var(--eu-text));
         padding: var(--eu-space-3) var(--eu-space-4);
         border-radius: var(--eu-radius-sm);
         font-size: var(--eu-text-md);
         line-height: 1.4;
-        box-shadow: 0 var(--eu-space-2) 14px color-mix(in oklch, var(--eu-bg) 10%, transparent 90%);
+        box-shadow: 0 var(--eu-space-2) 17px color-mix(in oklch, var(--eu-bg) 90%, transparent 10%);
         max-width: 300px;
         opacity: 0;
         visibility: hidden;
         transition: opacity var(--eu-transition) ease, visibility var(--eu-transition) ease;
         display: block;
-        border: 1px solid var(--eu-separation);
+        border: var(--eu-tt-border, 1px solid var(--eu-separation));
     }
 
     :host([visible]) {
