@@ -11,3 +11,4 @@ export * from './components/date-picker/ether-date-picker.js';
 export * from './components/stepper/ether-stepper.js';
 export * from './components/input/ether-input.js';
 export * from './components/badge/ether-badge.js';
+export * from './components/tooltip/ether-tooltip.js';
