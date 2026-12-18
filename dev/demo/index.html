@@ -166,10 +166,15 @@
                 </div>
             </eu-card>
             <eu-card class="spec-card">
-                <eu-button tooltip="fih">hmm</eu-button>
+                <eu-button tooltip-template="eu-tooltip-rich-example">hmm</eu-button>
             </eu-card>
             <!--js-->
         </main>
+
+        <template id="eu-tooltip-rich-example">
+            <b>This is an example of a rich tooltip.</b>
+            <eu-button type="secondary">It can also contain interactive elements!</eu-button>
+        </template>
 
         <eu-tooltip></eu-tooltip>
 

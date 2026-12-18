@@ -108,6 +108,9 @@ export class EtherTooltip extends LitElement {
     _onHide = (e) => {
         clearTimeout(this._showTimer);
 
+        if (this.interactive && !e?.detail?.force && (this.matches(':hover') || this.matches(':focus-within'))) {
+            return;
+        }
         if (this.interactive && !e?.detail?.force) {
             this._scheduleHide();
         } else {
@@ -172,11 +175,13 @@ export const EtherTooltipMixin = (superClass) =>
     class extends superClass {
         static properties = {
             tooltip: {},
+            tooltipTemplate: { type: String, attribute: 'tooltip-template' },
             tooltipInteractive: { type: Boolean, attribute: 'tooltip-interactive' }
         };
 
         constructor() {
             super();
+            this.tooltipTemplate = '';
             this.tooltipInteractive = false;
         }
 
@@ -202,13 +207,27 @@ export const EtherTooltipMixin = (superClass) =>
         _onFocusIn = () => this._dispatchTooltip(true);
 
         _dispatchTooltip(immediate) {
-            if (!this.tooltip) return;
-            // rich templates default to interactive
-            const isRich = typeof this.tooltip !== 'string';
+            let content = this.tooltip;
+            let isRich = typeof this.tooltip !== 'string';
+
+            if (!content && this.tooltipTemplate) {
+                const root = this.getRootNode();
+                const tpl =
+                    (root instanceof ShadowRoot && root.getElementById(this.tooltipTemplate)) ||
+                    document.getElementById(this.tooltipTemplate);
+                
+                if (tpl instanceof HTMLTemplateElement) {
+                    content = tpl.content.cloneNode(true);
+                    isRich = true;
+                }
+            }
+
+            if (!content) return;
+
             window.dispatchEvent(
                 new CustomEvent('eu-tooltip-show', {
                     detail: {
-                        content: this.tooltip,
+                        content,
                         target: this,
                         immediate,
                         interactive: this.tooltipInteractive || isRich
@@ -217,7 +236,11 @@ export const EtherTooltipMixin = (superClass) =>
             )
         }
 
-        _hideMixinTooltip = () => {
+        _hideMixinTooltip = (e) => {
+            if (!this.tooltip && !this.tooltipTemplate) return;
+            const related = 1?.relatedTarget;
+            if (related instanceof Node && related.closest?.('eu-tooltip')) return;
+
             window.dispatchEvent(new CustomEvent('eu-tooltip-hide'));
         };
     };
