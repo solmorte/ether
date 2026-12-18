@@ -3,7 +3,7 @@ import { base } from '../../styles/base.js';
 import { styles } from './styles.js';
 
 /**
- * An element used to display an icon from Ether Icons.
+ * A simple toggle switch.
  * 
  * @tagname eu-toggle
  * @cssprop [--eu-toggle-border-color] - Toggle track and handle color.
