@@ -43,18 +43,18 @@ if (!window.__etherTooltipInitialized) {
             trigger.hasAttribute('data-tooltip-interactive') ||
             (isRich && trigger.getAttribute('data-tooltip-interactive') !== 'false');
         
-            if (content) {
-                window.dispatchEvent(
-                    new CustomEvent('eu-tooltip-show', {
-                        detail: {
-                            content,
-                            target: trigger,
-                            immediate: e.type === 'focusin',
-                            interactive
-                        }
-                    })
-                )
-            }
+        if (content) {
+            window.dispatchEvent(
+                new CustomEvent('eu-tooltip-show', {
+                    detail: {
+                        content,
+                        target: trigger,
+                        immediate: e.type === 'focusin',
+                        interactive
+                    }
+                })
+            )
+        }
     };
 
     const handleGlobalHide = (e) => {

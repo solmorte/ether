@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { base } from '../../styles/base.js';
 import { styles } from './styles.js';
+import { EtherTooltipMixin } from '../tooltip/EtherTooltip.js';
 
 /**
  * A customizable button element.
@@ -16,7 +17,7 @@ import { styles } from './styles.js';
  * @csspart control - The native button element.
  */
 
-export class EtherButton extends LitElement {
+export class EtherButton extends EtherTooltipMixin(LitElement) {
     static properties = {
         /**
          * The type of button.

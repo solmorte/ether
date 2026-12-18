@@ -18,6 +18,7 @@ export const styles = css`
         opacity: 0;
         visibility: hidden;
         transition: opacity var(--eu-transition) ease, visibility var(--eu-transition) ease;
+        display: block;
     }
 
     :host([visible]) {

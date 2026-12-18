@@ -22,7 +22,7 @@ export class EtherTooltip extends LitElement {
 
     constructor() {
         super();
-        this.contnet = null;
+        this.content = null;
         this.visible = null;
         this.interactive = false;
         this.delay = 300;     // before showing on hover
@@ -40,8 +40,8 @@ export class EtherTooltip extends LitElement {
         this.setAttribute('role', 'tooltip');
         this.setAttribute('aria-hidden', 'true');
 
-        window.addEventListener('tooltip-show', this._onShow);
-        window.addEventListener('tooltip-hide', this._onHide);
+        window.addEventListener('eu-tooltip-show', this._onShow);
+        window.addEventListener('eu-tooltip-hide', this._onHide);
         window.addEventListener('keydown', this._onKeyDown);
 
         this.addEventListener('mouseenter', this._cancelHide);
@@ -54,8 +54,8 @@ export class EtherTooltip extends LitElement {
         super.disconnectedCallback();
         clearTimeout(this._showTimer);
         clearTimeout(this._hideTimer);
-        window.removeEventListener('tooltip-show', this._onShow);
-        window.removeEventListener('tooltip-hide', this._onHide);
+        window.removeEventListener('eu-tooltip-show', this._onShow);
+        window.removeEventListener('eu-tooltip-hide', this._onHide);
         window.removeEventListener('keydown', this._onKeyDown);
 
         this.removeEventListener('mouseenter', this._cancelHide);
@@ -72,7 +72,7 @@ export class EtherTooltip extends LitElement {
         if (!this.interactive) return;
         // dont close if moving pointer btwn child elements inside the tt
         const related = e.relatedTarget;
-        if (related instanceof node & this.contains(related)) return;
+        if (related instanceof Node & this.contains(related)) return;
         if (related instanceof Node && this._activeTarget?.contains(related)) return;
 
         this._scheduleHide();
@@ -91,7 +91,7 @@ export class EtherTooltip extends LitElement {
         this._showTimer = setTimeout( async () => {
             this._clearAria();
             this._activeTarget = target;
-            this.content = this.content;
+            this.content = content;
             this.interactive = Boolean(interactive);
             this.visible = true;
             this.setAttribute('aria-hidden', 'false');
@@ -138,7 +138,7 @@ export class EtherTooltip extends LitElement {
     _clearAria() {
         if (this._activeTarget) {
             if (this._activeTarget.getAttribute('aria-describedby') === this.id) {
-                this._activeTarget.removeAttrbute('aria-describedby');
+                this._activeTarget.removeAttribute('aria-describedby');
             }
             this._activeTarget = null;
         }
@@ -162,9 +162,7 @@ export class EtherTooltip extends LitElement {
     }
 
     render() {
-        return html`
-            
-        `;
+        return html`${this.content}`;
     }
 }
 
