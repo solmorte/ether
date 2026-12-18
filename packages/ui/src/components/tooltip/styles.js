@@ -7,7 +7,7 @@ export const styles = css`
         left: 0;
         z-index: 9999;
         pointer-events: none;
-        background: var(--eu-surface);
+        background: var(--eu-bg);
         color: var(--text);
         padding: var(--eu-space-3) var(--eu-space-4);
         border-radius: var(--eu-radius-sm);
@@ -19,6 +19,7 @@ export const styles = css`
         visibility: hidden;
         transition: opacity var(--eu-transition) ease, visibility var(--eu-transition) ease;
         display: block;
+        border: 1px solid var(--eu-separation);
     }
 
     :host([visible]) {
