@@ -8,6 +8,7 @@ export const styles = css`
         border: var(--eu-card-container-border, 1px solid var(--_border));
         border-radius: var(--_radius);
         background: var(--eu-card-bg, var(--eu-surface));
+        display: block;
 
         --_border: var(--eu-separation);
         --_padding: var(--eu-card-padding, var(--eu-space-4));
