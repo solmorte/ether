@@ -180,6 +180,13 @@
             <eu-button type="secondary">It can also contain interactive elements!</eu-button>
         </template>
 
+        <template id="icon-tooltip-template">
+            <div style="display: flex; align-items: center; gap: var(--eu-space-3);">
+                <code data-icon-name></code>
+                <eu-button type="ghost" data-copy-icon aria-label="Copy icon name" style="--eu-btn-padding: var(--eu-space-2)"><eu-icon>copy</eu-icon></eu-button>
+            </div>
+        </template>
+
         <eu-tooltip></eu-tooltip>
 
         
@@ -187,6 +194,9 @@
             const iconManifest = await fetch('/cdn/icons/ether-icons.json').then(r => r.json());
             const ALL_ICONS = Object.keys(iconManifest);
             const ri = () => { return ALL_ICONS[Math.floor(Math.random()*ALL_ICONS.length)] };
+            const iconTooltipTemplate = document.getElementById('icon-tooltip-template');
+            const iconTooltipName = iconTooltipTemplate.content.querySelector('[data-icon-name]');
+            const iconTooltipCopyButton = iconTooltipTemplate.content.querySelector('[data-copy-icon]');
 
             const SPECS = [
                 {
@@ -260,7 +270,7 @@
                         style: `font-size: var(--eu-text-lg);`
                     },
                     dynamicAttrs: (attrs) => ({
-                        title: attrs.name
+                        'tooltip-template': 'icon-tooltip-template'
                     }),
                     content: (attrs) => attrs.name
                 },
@@ -356,6 +366,14 @@
                     if (spec.content) {
                         el.innerHTML = spec.content(allAttrs);
                     }
+                    if (spec.tag === 'eu-icon') {
+                        el.addEventListener('mouseenter', () => {
+                            iconTooltipName.textContent = allAttrs.name;
+                            iconTooltipCopyButton.dataset.copyIcon = allAttrs.name;
+                            iconTooltipCopyButton.setAttribute('aria-label', `Copy ${allAttrs.name} icon name`);
+                            iconTooltipCopyButton.innerHTML = '<eu-icon>copy</eu-icon>';
+                        });
+                    }
                     matrix.appendChild(el);
                 }
 
@@ -369,6 +387,21 @@
                 });
                 root.appendChild(card);
             }
+
+            document.querySelector('eu-tooltip').addEventListener('click', async (event) => {
+                const copyButton = event.composedPath().find(
+                    (node) => node instanceof Element && node.hasAttribute('data-copy-icon')
+                );
+                if (!copyButton) return;
+
+                try {
+                    await navigator.clipboard.writeText(copyButton.dataset.copyIcon);
+                    copyButton.setAttribute('aria-label', 'Copied!');
+                    copyButton.innerHTML = '<eu-icon>check</eu-icon>';
+                } catch (error) {
+                    console.error('Could not copy the icon name to the clipboard.', error);
+                }
+            });
 
             // THEME SWITCHER :D
             document.getElementById("themectrl").addEventListener('eu-change', (e) => {

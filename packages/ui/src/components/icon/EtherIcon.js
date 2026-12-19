@@ -1,6 +1,7 @@
 import { LitElement, html } from 'lit';
 import { base } from '../../styles/base.js';
 import { styles } from './styles.js';
+import { EtherTooltipMixin } from '../tooltip/EtherTooltip.js';
 
 let cachedIconSheet = null;
 
@@ -42,7 +43,7 @@ function getIconStylesheet() {
  * @cssprop [--eu-icon-margin=0] - Icon margin.
  * @csspart icon - The icon glyph.
  */
-export class EtherIcon extends LitElement {
+export class EtherIcon extends EtherTooltipMixin(LitElement) {
     static properties = {
         _name: { state: true }
     };

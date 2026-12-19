@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { base } from '../../styles/base.js';
 import { styles } from './styles.js';
+import { EtherTooltipMixin } from '../tooltip/EtherTooltip.js';
 
 /**
  * A simple toggle switch.
@@ -13,7 +14,7 @@ import { styles } from './styles.js';
  * @cssprop [--eu-toggle-margin] - Toggle margin.
  * @csspart control - The native checkbox input.
  */
-export class EtherToggle extends LitElement {
+export class EtherToggle extends EtherTooltipMixin(LitElement) {
     static properties = {
         /**
          * Whether the toggle is checked.

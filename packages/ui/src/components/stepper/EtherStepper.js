@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { base } from '../../styles/base.js';
 import { styles } from './styles.js';
+import { EtherTooltipMixin } from '../tooltip/EtherTooltip.js';
 
 /**
  * An element used to increment/decrement a value within a range or set.
@@ -18,7 +19,7 @@ import { styles } from './styles.js';
  * @csspart increment - The increment button.
  * @csspart increment-control - The native increment button.
  */
-export class EtherStepper extends LitElement {
+export class EtherStepper extends EtherTooltipMixin(LitElement) {
     static properties = {
         /**
          * The formula for what values are generated for the stepper.

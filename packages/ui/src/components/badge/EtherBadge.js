@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { base } from '../../styles/base.js';
 import { styles } from './styles.js';
+import { EtherTooltipMixin } from '../tooltip/EtherTooltip.js';
 
 /**
  * A compact visual indicator.
@@ -10,7 +11,7 @@ import { styles } from './styles.js';
  * @cssprop [--eu-badge-color] - Main color of the badge.
  */
 
-export class EtherButton extends LitElement {
+export class EtherButton extends EtherTooltipMixin(LitElement) {
     static properties = {
         /**
          * An optional semantic color, can also style using --eu-badge-color.

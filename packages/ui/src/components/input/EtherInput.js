@@ -1,6 +1,7 @@
 import { LitElement, html, css, choose } from 'lit';
 import { base } from '../../styles/base.js';
 import { styles } from './styles.js';
+import { EtherTooltipMixin } from '../tooltip/EtherTooltip.js';
 
 /**
  * An element used to display several different types of text-based input.
@@ -17,7 +18,7 @@ import { styles } from './styles.js';
  * @csspart control - The native input element.
  * @csspart error - Invalid input type message.
  */
-export class EtherInput extends LitElement {
+export class EtherInput extends EtherTooltipMixin(LitElement) {
     static properties = {
         /**
          * The type of input (text, number, etc.)

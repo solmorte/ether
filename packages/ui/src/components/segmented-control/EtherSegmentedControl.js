@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { base } from '../../styles/base.js';
 import { styles } from './styles.js';
+import { EtherTooltipMixin } from '../tooltip/EtherTooltip.js';
 
 /**
  * A linear set of two or more mutually exclusive options with an active indicator.
@@ -20,7 +21,7 @@ import { styles } from './styles.js';
  * @slot - Buttons/options.
  * @fires {CustomEvent<{ value: string, index: number, button: HTMLButtonElement }>} eu-change - Fired when the selected option changes.
  */
-export class EtherSegmentedControl extends LitElement {
+export class EtherSegmentedControl extends EtherTooltipMixin(LitElement) {
     static properties = {
         /**
          * Appearance of the indicator.
