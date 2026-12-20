@@ -12,3 +12,4 @@ export * from './components/stepper/ether-stepper.js';
 export * from './components/input/ether-input.js';
 export * from './components/badge/ether-badge.js';
 export * from './components/tooltip/ether-tooltip.js';
+export * from './components/progress/ether-progress.js';

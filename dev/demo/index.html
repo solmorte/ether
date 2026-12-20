@@ -288,6 +288,18 @@
                     tag: 'eu-loader'
                 },
                 {
+                    tag: 'eu-progress',
+                    baseAttrs: {
+                        label: 'Progress',
+                        goal: 100
+                    },
+                    axes: {
+                        type: ['bar', 'circle'],
+                        value: [0, 53, 100]
+                    },
+                    content: (attrs) => ``
+                },
+                {
                     tag: 'eu-segmented-control',
                     baseAttrs: {
                         label: 'Example Segmented Control'
