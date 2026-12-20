@@ -9,7 +9,7 @@ I have yet to find a web components library that's easy to use and isn't super b
 
 Ether is my Terra project, a lightweight UI library made with Lit. It brings together reusable web components, shared design tokens, and a companion icon font so developers can build a consistent interface without using a large and perhaps bloated UI framework.
 
-The current project includes 12 UI components, the separate `@etherui/icons` package, and a (work in progress) demo and documentation site. The UI package's 0.3.0 work is still in progress: the date picker is a shell without date selection.
+The current project includes 14 UI components, the separate `@etherui/icons` package, and a demo and documentation site.
 
 # Demo
 
@@ -54,18 +54,20 @@ You can also use the deployed CDN build:
 
 | Element | Description | Status |
 |---|---|---|
+| `<eu-badge>` | Compact status badge with semantic color variants. | Available |
 | `<eu-button>` | Customizable button with variants, alignment, danger, and loading states. | Available |
 | `<eu-callout>` | Highlighted message with a type-specific icon and optional custom header. | Available |
 | `<eu-card>` | Content container with an optional label or slotted header. | Available |
 | `<eu-content-switcher>` | Tabbed panels labeled from their `data-label` attributes. | Available |
-| `<eu-date-picker>` | Date-picker trigger and popup shell. | Work in progress; date selection is not implemented. |
 | `<eu-divider>` | Horizontal or vertical separator, with optional text and dashed styling. | Available |
 | `<eu-icon>` | Icon-font glyph by name; requires the Ether Icons stylesheet. | Available |
 | `<eu-input>` | Text, password, email, number, `tel`, or search input. | Available |
 | `<eu-loader>` | Loading spinner. | Available |
+| `<eu-progress>` | Determinate progress bar or circular indicator. | Available |
 | `<eu-segmented-control>` | Mutually exclusive button options with a moving active indicator. | Available |
 | `<eu-stepper>` | Increment/decrement control for numeric ranges or comma-separated values. | Available |
 | `<eu-toggle>` | Binary on/off switch. | Available |
+| `<eu-tooltip>` | Shared plain-text and rich-content tooltip. | Available |
 
 See the [UI package README](packages/ui/README.md) for component examples, attributes, and events. See the [icons package README](packages/icons/README.md) for icon setup and available names.
 

@@ -36,7 +36,14 @@ The UI styles provide component styles and design tokens. The icons stylesheet p
 
 ## Components
 
-This section documents the current 0.3.0 development status. The date picker is still a work in progress; see its section before using it.
+### `<eu-badge>`
+
+```html
+<eu-badge color="success">Saved</eu-badge>
+<eu-badge color="warning">Needs review</eu-badge>
+```
+
+`color` accepts `success`, `warning`, `danger`, or `tip` (the default). Override the badge color with `--eu-badge-color`.
 
 ### `<eu-button>`
 
@@ -113,10 +120,6 @@ Use the optional `label` attribute for a simple header, or provide custom header
 
 Each panel goes in the `pages` slot. Its `data-label` supplies the tab label; panels without one are labeled `Option 1`, `Option 2`, and so on. `active-index` selects the initial panel and defaults to `0`; `label` sets the accessible name and defaults to `Content switcher`. Selecting a tab emits a bubbling `eu-change` event with `{ index }` in `event.detail`. Arrow-key navigation between tabs is not implemented yet.
 
-### `<eu-date-picker>`
-
-**Work in progress:** this component currently renders a trigger and popup shell, but date selection and calendar behavior are not implemented. The month and year controls currently show placeholder values. Treat the component as experimental and do not rely on it as a functional date picker yet.
-
 ### `<eu-divider>`
 
 ```html
@@ -147,6 +150,17 @@ The default slot is the icon name. The `@etherui/icons` stylesheet must be loade
 
 Displays a loading spinner. It has no public attributes or slots.
 
+### `<eu-progress>`
+
+```html
+<eu-progress label="Uploading" value="53" goal="100"></eu-progress>
+<eu-progress label="Preparing files" type="circle" value="3" goal="5" unit="files"></eu-progress>
+```
+
+`value` is the current progress and defaults to `0`; `goal` is the maximum and defaults to `100`. Values are clamped between `0` and `goal`. `type` accepts `bar` (default) or `circle`. The `unit` attribute is shown after the value and defaults to `%`; set it to `nodisplay` to hide the value text below the indicator. Use the `label` attribute to name the progress indicator accessibly. The named `label` slot can provide richer visible label content.
+
+This component displays determinate progress. Use `<eu-loader>` for an indeterminate loading state.
+
 ### `<eu-segmented-control>`
 
 ```html
@@ -176,6 +190,24 @@ Options are slotted `<button>` elements. `default` selects an option by its `val
 
 The `checked` attribute reflects the toggle state.
 
+### `<eu-tooltip>`
+
+Place one tooltip element near the end of `<body>`. Tooltip-enabled components show plain text from `tooltip` or rich content from a template referenced by `tooltip-template`:
+
+```html
+<eu-button tooltip="Saved successfully">Save</eu-button>
+<eu-button tooltip-template="help-tooltip">Help</eu-button>
+
+<template id="help-tooltip">
+  <strong>Need help?</strong>
+  <p>Contact support for assistance.</p>
+</template>
+
+<eu-tooltip></eu-tooltip>
+```
+
+Tooltips open on hover or focus. Rich templates are interactive by default. Tooltip attributes are supported by `<eu-badge>`, `<eu-button>`, `<eu-icon>`, `<eu-input>`, `<eu-progress>`, `<eu-segmented-control>`, `<eu-stepper>`, and `<eu-toggle>`. Regular HTML elements can use `data-tooltip` or `data-tooltip-template` instead.
+
 ## Styling
 
 Load `@etherui/ui/styles.css` to use the component styles and default design tokens. Each component exposes a small set of custom properties for common choices such as colors, padding, and text size. For one-off styling, use its `::part` hooks rather than requiring a new custom property for every CSS declaration. The supported properties and parts are listed in each component's CSS documentation in `packages/ui/src/components/`.
@@ -202,11 +234,11 @@ Available parts:
 | `eu-callout` | `wrapper`, `header`, `content` |
 | `eu-card` | `container`, `header`, `content` |
 | `eu-content-switcher` | `container`, `tablist`, `tab`, `tab-control`, `content` |
-| `eu-date-picker` | `trigger`, `popup`, `header`, `content` |
 | `eu-divider` | `wrapper`, `base` (legacy), `line`, `label` |
 | `eu-icon` | `icon` |
 | `eu-input` | `wrapper`, `control`, `error` |
 | `eu-loader` | `spinner`, `path` |
+| `eu-progress` | `label`, `indicator`, `fill`, `value`, `textdisplay` |
 | `eu-segmented-control` | `track`, `indicator` |
 | `eu-stepper` | `decrement`, `decrement-control`, `input`, `input-control`, `increment`, `increment-control` |
 | `eu-toggle` | `control` |
