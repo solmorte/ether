@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <title>Ether UI Demo</title>
 
@@ -32,7 +32,6 @@
             .spec-card {
                 --eu-card-padding: var(--eu-space-4);
                 break-inside: avoid;
-                display: block;
                 margin-bottom: var(--eu-space-6);
             }
             .spec-header {
@@ -86,6 +85,7 @@
             .color-token code {
                 font-size: var(--eu-text-sm);
             }
+            eu-badge:not([with-icon]) eu-icon {display: none;}
         </style>
     </head>
     <body>
@@ -158,15 +158,48 @@
                     </section>
                 </div>
             </eu-card>
+            <eu-card class="spec-card">
+                <div slot="header" class="spec-header">
+                    Tooltips
+                </div>
+                <eu-button tooltip="This is an example of a plain-text tooltip.">Plain Tooltip (Hover Me)</eu-button><br>
+                <eu-button tooltip-template="eu-tooltip-rich-example">Rich Tooltip (Hover Me)</eu-button>
+            </eu-card>
             <!--js-->
         </main>
+
+        <template id="eu-tooltip-rich-example">
+            <b>This is an example of a rich tooltip.<br>&nbsp;</b>
+            <eu-button type="secondary">It can also contain interactive elements!</eu-button>
+        </template>
+
+        <template id="icon-tooltip-template">
+            <div style="display: flex; align-items: center; gap: var(--eu-space-3);">
+                <code data-icon-name></code>
+                <eu-button type="ghost" data-copy-icon aria-label="Copy icon name" style="--eu-btn-padding: var(--eu-space-2)"><eu-icon>copy</eu-icon></eu-button>
+            </div>
+        </template>
+
+        <eu-tooltip></eu-tooltip>
 
         
         <script type="module">
             const iconManifest = await fetch('/cdn/icons/ether-icons.json').then(r => r.json());
             const ALL_ICONS = Object.keys(iconManifest);
+            const ri = () => { return ALL_ICONS[Math.floor(Math.random()*ALL_ICONS.length)] };
+            const iconTooltipTemplate = document.getElementById('icon-tooltip-template');
+            const iconTooltipName = iconTooltipTemplate.content.querySelector('[data-icon-name]');
+            const iconTooltipCopyButton = iconTooltipTemplate.content.querySelector('[data-copy-icon]');
 
             const SPECS = [
+                {
+                    tag: 'eu-badge',
+                    axes: {
+                        color: ['success', 'warning', 'danger', 'tip']
+                    },
+                    modifiers: ['with-icon'],
+                    content: (attrs) => `<eu-icon>${{success:'check',warning:'alert-triangle',danger:'x-circle',tip:'lightbulb'}[attrs.color]}</eu-icon> ${attrs.color}`
+                },
                 {
                     tag: 'eu-button',
                     fullWidth: true,
@@ -176,7 +209,7 @@
                     },
                     columns: 4,
                     modifiers: ['danger', 'loading', 'disabled'],
-                    content: (attrs) => `<span>${attrs.type} (${attrs.align})</span> <eu-icon>${ALL_ICONS[Math.floor(Math.random()*ALL_ICONS.length)]}</eu-icon>`
+                    content: (attrs) => `<span>${attrs.type} (${attrs.align})</span> <eu-icon>${ri()}</eu-icon>`
                 },
                 {
                     tag: 'eu-button',
@@ -230,7 +263,7 @@
                         style: `font-size: var(--eu-text-lg);`
                     },
                     dynamicAttrs: (attrs) => ({
-                        title: attrs.name
+                        'tooltip-template': 'icon-tooltip-template'
                     }),
                     content: (attrs) => attrs.name
                 },
@@ -246,6 +279,18 @@
                 },
                 {
                     tag: 'eu-loader'
+                },
+                {
+                    tag: 'eu-progress',
+                    baseAttrs: {
+                        label: 'Progress',
+                        goal: 100
+                    },
+                    axes: {
+                        type: ['bar', 'circle'],
+                        value: [0, 53, 100]
+                    },
+                    content: (attrs) => ``
                 },
                 {
                     tag: 'eu-segmented-control',
@@ -298,7 +343,7 @@
                 }
 
                 // turn modifiers array into checkboxes
-                const modsHTML = (spec.modifiers || []).map(m => `<label><input type="checkbox" data-mod="${m}"> ${m}</label>`).join('');
+                const modsHTML = (spec.modifiers || []).map(m => `<label><input type="checkbox" data-mod="${m}"> ${m.replace("-", " ")}</label>`).join('');
                 // build card header and empty container
                 card.innerHTML = `
                     <div class="spec-header" slot="header">
@@ -326,6 +371,14 @@
                     if (spec.content) {
                         el.innerHTML = spec.content(allAttrs);
                     }
+                    if (spec.tag === 'eu-icon') {
+                        el.addEventListener('mouseenter', () => {
+                            iconTooltipName.textContent = allAttrs.name;
+                            iconTooltipCopyButton.dataset.copyIcon = allAttrs.name;
+                            iconTooltipCopyButton.setAttribute('aria-label', `Copy ${allAttrs.name} icon name`);
+                            iconTooltipCopyButton.innerHTML = '<eu-icon>copy</eu-icon>';
+                        });
+                    }
                     matrix.appendChild(el);
                 }
 
@@ -339,6 +392,21 @@
                 });
                 root.appendChild(card);
             }
+
+            document.querySelector('eu-tooltip').addEventListener('click', async (event) => {
+                const copyButton = event.composedPath().find(
+                    (node) => node instanceof Element && node.hasAttribute('data-copy-icon')
+                );
+                if (!copyButton) return;
+
+                try {
+                    await navigator.clipboard.writeText(copyButton.dataset.copyIcon);
+                    copyButton.setAttribute('aria-label', 'Copied!');
+                    copyButton.innerHTML = '<eu-icon>check</eu-icon>';
+                } catch (error) {
+                    console.error('Could not copy the icon name to the clipboard.', error);
+                }
+            });
 
             // THEME SWITCHER :D
             document.getElementById("themectrl").addEventListener('eu-change', (e) => {
